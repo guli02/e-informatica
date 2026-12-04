@@ -22,9 +22,6 @@ from xaes import explain as E  # noqa: E402
 from xaes import metrics as M  # noqa: E402
 from xaes import models as MD  # noqa: E402
 
-# AUCs reported by Zieba et al. (2016), EXGB, files 1..5
-ZIEBA_EXGB = {1: 0.959, 2: 0.944, 3: 0.940, 4: 0.941, 5: 0.955}
-
 
 def prep(d: pd.DataFrame):
     X = d.drop(columns="y").astype(float).replace([np.inf, -np.inf], np.nan)

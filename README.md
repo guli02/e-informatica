@@ -23,28 +23,34 @@ xaes/                    library code
   metrics.py             ROC-AUC, PR-AUC, Brier, ECE, recall@5%FPR, Cliff's delta, A12, Holm
 experiments/
   run_us_prequential.py  Experiment 1: year-by-year prequential evaluation (American data)
+  run_ablation.py        Ablation/sensitivity of the update rule (ADWIN switch, half-lives)
   run_polish_cv.py       Experiment 2: 10-fold CV and horizon shift (Polish data)
   analyse.py             Friedman, Wilcoxon + Holm, A12, recourse and SHAP summaries
+  make_tables.py         LaTeX tables of the paper, generated from results/
   make_figures.py        all figures of the paper (PDF)
 tests/                   12 unit, property and metamorphic tests (pytest)
 scripts/                 data download + checksums
 data/                    the two CC BY 4.0 datasets (see data/README.md)
 results/                 every number reported in the paper (CSV/JSON)
 figures/                 every figure in the paper
+tables/                  every table in the paper (LaTeX rows)
 ```
 
-## Reproduce everything (about 3 minutes on a 2-core machine)
+## Reproduce everything (a few minutes on a 2-core machine)
 
 ```bash
 python -m pip install -r requirements.txt
 python -m pytest -q --cov=xaes tests
 python experiments/run_us_prequential.py
+python experiments/run_ablation.py
 python experiments/run_polish_cv.py
 python experiments/analyse.py
+python experiments/make_tables.py
 python experiments/make_figures.py
 ```
 
-All random seeds are fixed (`SEED = 42`). The results in `results/` were produced with Python 3.13
+All random seeds are fixed (`SEED = 42`); a second run of `run_us_prequential.py` reproduced
+all result files byte for byte. The results in `results/` were produced with Python 3.13
 and the package versions pinned in `requirements.txt`.
 
 ## Data and licences
@@ -56,3 +62,8 @@ and the package versions pinned in `requirements.txt`.
   doi:10.24432/C5F600; licence CC BY 4.0.
 
 Code: MIT licence (see `LICENSE`).
+
+## Note on tools
+
+Parts of the code were written with the help of an AI assistant (Claude, Anthropic) and were
+reviewed by the authors; all modules are covered by the tests in `tests/`.

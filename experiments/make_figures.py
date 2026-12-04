@@ -111,13 +111,14 @@ def shap_bar():
 def polish():
     cv = pd.read_csv(R / "pl_cv_folds.csv")
     g = cv[cv.model == "XGBoost"].groupby("horizon_years").auc.agg(["mean", "std"])
-    z = {5: 0.959, 4: 0.944, 3: 0.940, 2: 0.941, 1: 0.955}
+    gl = cv[cv.model == "Logit"].groupby("horizon_years").auc.agg(["mean", "std"])
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.7))
     x = np.array(sorted(g.index)); w = 0.36
-    axes[0].bar(x - w / 2, [z[i] for i in x], w, color=C[1], label="EXGB, Zięba et al. (2016)")
+    axes[0].bar(x - w / 2, gl.loc[x, "mean"], w, yerr=gl.loc[x, "std"], color=C[4],
+                capsize=2, error_kw=dict(lw=0.8), label="Logistic regression (ratios)")
     axes[0].bar(x + w / 2, g.loc[x, "mean"], w, yerr=g.loc[x, "std"], color=C[0],
-                capsize=2, error_kw=dict(lw=0.8), label="XAES core (this study)")
-    axes[0].set_ylim(0.85, 1.02); axes[0].set_xlabel("Forecast horizon (years)")
+                capsize=2, error_kw=dict(lw=0.8), label="XAES core (XGBoost)")
+    axes[0].set_ylim(0.6, 1.02); axes[0].set_xlabel("Forecast horizon (years)")
     axes[0].set_ylabel("ROC-AUC, 10-fold CV"); axes[0].legend(fontsize=6.5, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.12))
     axes[0].grid(axis="x", visible=False)
     sh = pd.read_csv(R / "pl_horizon_shift.csv")
