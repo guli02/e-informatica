@@ -1,0 +1,695 @@
+% !TEX TS-program = lualatex
+% !TEX encoding = UTF-8 Unicode
+
+\documentclass[]{einformatica}
+\usepackage{graphicx}
+\usepackage{soul}
+%\usepackage{lmodern} % <-- these two are not needed, because they were moved to the class
+%\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{hyphenat}
+\usepackage[all]{nowidow}
+\usepackage{tabularx}
+\usepackage{floatrow}
+\floatsetup[table]{style=plain,capposition=top}
+\renewcommand\topfraction{.95}
+\renewcommand{\textfraction}{0.05}
+% \usepackage{xr-hyper} % NOT NEEDED
+\usepackage{refcount}
+\usepackage[noadjust]{cite} %<-- the option space sometimes causes problems
+
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{
+    urlbordercolor = black,
+    pdfborderstyle={/S/U/W 1},
+}
+
+\usepackage{cleveref}
+\usepackage{tabu}
+%\usepackage{caption}  % <-- THIS PACKAGE IS INCOMPATIBLE (and probably not needed). IT CAUSES A WARNING!
+\usepackage[newfloat]{minted}
+\setminted[python]{breaklines=true,fontsize=\footnotesize,obeytabs=true,tabsize=4}
+
+\usepackage{listings}
+\newenvironment{code}{\captionsetup{type=listing}}{}
+\SetupFloatingEnvironment{listing}{name=Listing}
+
+\usepackage[resetlabels,labeled]{multibib}
+
+%% Packages added for this paper (needed for the tables only)
+\usepackage{multirow}
+
+\begin{document}
+
+\title{Development of an Explainable Adaptive Artificial Intelligence Model for Assessing, Forecasting, and Managing Enterprise Economic Sustainability in the Context of Digital Transformation}
+
+\shortauthorshead{Elebesova and Dzhekshenova}
+
+% Volume/issue/year of the current open volume (Volume 21/2027, article IDs e-inf2701xx).
+% The final article number (xx in the DOI) and the review dates are assigned by the editorial office.
+\volume{21}
+\issue{1}
+\eIyear{2027}
+
+\eIsubmitted{5 Dec. 2026}
+\eIrevised{--}
+\eIaccepted{--}
+\eIpublished{--}
+
+\EIauthorI
+{Gulzat}
+{Elebesova}
+{Kyrgyz Economic University named after M. Ryskulbekov, Kyrgyzstan}
+{gulzat.elebesova.kk@gmail.com}
+{0009-0000-3096-2989} % ORCiD ID
+{*} %  if star present means corresponding author
+
+\EIauthorII
+{Aigul}
+{Dzhekshenova}
+{Kyrgyz Economic University named after M. Ryskulbekov, Kyrgyzstan}
+{dzhekshenovaaigul96@gmail.com}
+{0009-0003-6594-5064}
+{} %  if star present means corresponding author
+
+\keywordset{financial distress prediction, concept drift, explainable AI, counterfactual explanations, economic sustainability, digital transformation}
+
+% Shared data and code, shown in the Article info box (see Appendix B of template_tutorial.dist.pdf).
+\DataCode{Replication package (v1.0.0)}{https://github.com/guli02/e-informatica/releases/tag/v1.0.0}
+\DataCode{Tool development}{https://github.com/guli02/e-informatica}
+
+\begin{abstract}[en]
+ \textbf{Context}:
+ Digitally transformed firms use machine learning components to judge whether enterprises will stay solvent, and need scores that stay accurate, are explained and lead to action.\\
+ \textbf{Gap}:
+ Distress models are usually trained once and tested on one split, so the value of regular updating and the stability of explanations and advice across updates are unknown.\\
+ \textbf{Objective}:
+ To design and evaluate an explainable adaptive component that assesses, forecasts and helps manage enterprise economic sustainability (bankruptcy risk within one to three years).\\
+ \textbf{Method}:
+ Following design science, we built XAES (time-decay retrained gradient-boosted trees, an ADWIN drift detector, TreeSHAP explanations, counterfactual plans) and evaluated it year by year on 78,682 American firm-years (1999--2018) against five baselines over 45 blocks with Friedman, Holm-corrected Wilcoxon tests and the A12 effect size, plus 43,405 Polish records.\\
+ \textbf{Contributions}:
+ Time-decay retraining ranked first, far ahead of a static model (ROC-AUC 0.866 vs 0.760; A12 = 0.91) but barely ahead of plain retraining (0.866 vs 0.863; A12 = 0.52); the drift switch added nothing (p = 0.12).
+ Feature rankings changed between updates (Kendall $\tau$ = 0.69) without following accuracy.
+ Counterfactual plans worked in 99.7\% of 600 cases, but 19.6\% failed under the next model.
+ Polish ROC-AUC was 0.934--0.958.
+ Code and data are shared.\\
+ \textbf{Limitations}:
+ Scope: Listed firms in two countries; bankruptcy as the only measure.
+ Validity: The American data break accounting identities, so named drivers need care.\\
+ \textbf{Implications}:
+ For practice: Use scheduled time-decay retraining and re-check explanations and advice after each update.
+ For research: Durable advice must be designed for.
+\end{abstract}
+
+\maketitle
+
+
+\section{Introduction}\label{sec:Introduction}
+
+Economic sustainability, in the narrow sense used in this paper, is the ability of an enterprise to keep operating as a going concern: to meet its obligations and to avoid failure over the next few years.
+Banks, suppliers, investors and the managers of the firm itself have always tried to judge it, first with financial ratios and discriminant analysis~\cite{Altman1968}, then with probabilistic and hazard models~\cite{Ohlson1980,Shumway2001}, and more recently with machine learning (ML)~\cite{KumarRavi2007,Barboza2017}.
+Digital transformation has changed where this judgement is made.
+Financial statements now arrive as structured data, scoring runs inside enterprise software, and models are retrained and redeployed as part of normal operations~\cite{Vial2019}.
+The risk model has become a software component, and like any software component it has to be built, tested, monitored and maintained~\cite{Amershi2019,Sculley2015}.
+
+\subsection*{Problem statement}
+
+Three properties make a distress model useful in this setting, and each is hard to obtain.
+The first is accuracy that lasts.
+The relation between ratios and failure changes with the economic cycle, accounting practice and the mix of firms on the market; in ML terms the data show concept drift~\cite{Gama2014,Lu2019}.
+A model fitted once and left in service loses accuracy, but it is not obvious which update policy to use, or whether a drift detector is needed at all.
+The second is an explanation that an analyst can rely on.
+Tree ensembles can be explained exactly with Shapley values~\cite{LundbergLee2017,Lundberg2020}, and this is increasingly done in finance~\cite{Bussmann2021}, yet each retraining produces a new model and possibly a new story about what drives risk.
+The third is advice.
+Managing sustainability means acting on the drivers, and counterfactual explanations propose such actions~\cite{Ustun2019,Karimi2022}.
+Advice issued today is, however, judged tomorrow by an updated model, and work in algorithmic recourse warns that model shifts can invalidate it~\cite{Upadhyay2021,Rawal2020}.
+Published studies of bankruptcy prediction usually report accuracy on a single split, without studying the update policy, the stability of explanations or the durability of advice.
+The research problem of this paper is therefore: \emph{how can an ML component for enterprise sustainability be engineered so that its forecasts, its explanations and its advice remain dependable while the model is regularly updated, and how dependable do they turn out to be on real data?}
+
+\subsection*{Research objective}
+
+Using the Goal--Question--Metric template~\cite{Solingen99}, the goal of the study is to:
+\textbf{analyse} an explainable adaptive ML component (XAES) and its update strategies
+\textbf{for the purpose of} evaluation and improvement
+\textbf{with respect to} forecast discrimination and calibration, the stability of explanations and the durability of counterfactual advice
+\textbf{from the point of view of} engineers who maintain risk components and of analysts who use them
+\textbf{in the context of} year-by-year operation on public accounting data of listed companies.
+
+\subsection*{Study context}
+
+The study is a computational evaluation of a software artefact on two public datasets released under the CC BY 4.0 licence.
+The main dataset holds 78,682 firm-year records of companies listed on American stock exchanges between 1999 and 2018~\cite{Lombardo2022}.
+The second holds 43,405 records of Polish companies in five files with forecast horizons of one to five years~\cite{Tomczak2016data,Zieba2016}.
+No human participants took part, and no confidential company data were used.
+The authors work in Kyrgyzstan, where machine-readable financial statements of enterprises are not yet available in open form.
+For that reason we evaluate the method on open benchmark data and release it in a form that can later be applied to national data.
+
+\subsection*{Contribution statement}
+
+The main contributions of the paper are:
+1)~the design of XAES, an open, tested component that joins assessment (a calibrated risk score), forecasting (horizons of one, two and three years), explanation (exact TreeSHAP with stability monitoring) and management support (counterfactual plans with a check of their durability);
+2)~a year-by-year evaluation over 45 year-horizon blocks which shows that time-decay retraining gives the best discrimination and calibration, far ahead of a static model but only slightly ahead of plain yearly retraining, and an ablation which shows that the drift-triggered part of the update rule adds nothing measurable;
+3)~evidence that explanations change noticeably between yearly updates without tracking changes in accuracy, and that about one counterfactual plan in five fails under the next model;
+4)~a check on the Polish data, where the predictive core reaches the accuracy level reported for that benchmark, together with a cross-horizon analysis; and
+5)~a replication package with 12 automated tests, checksums, integrity checks and the scripts that produce every number, table and figure in the paper.
+The integrity checks also revealed that the public American data break basic accounting identities, which matters for anyone who interprets models trained on them.
+
+\subsection*{How the paper is structured}
+
+\Cref{sec:Background} introduces the concepts used.
+\Cref{sec:RelatedWork} discusses related work.
+\Cref{sec:Method} states the research questions and describes XAES and the evaluation.
+\Cref{sec:Results} reports the results, \Cref{sec:Discussion} discusses them together with the threats to validity, and \Cref{sec:Conclusions} concludes.
+
+\section{Background}\label{sec:Background}
+
+\subsection*{Economic sustainability and financial distress}
+
+The term \emph{sustainability} is used in many senses.
+We use only its economic, going-concern sense and measure it with an observable event: a filing for bankruptcy under Chapter~7 or Chapter~11 of the United States Bankruptcy Code in the American data~\cite{Lombardo2022}, and bankruptcy status in the Polish data~\cite{Zieba2016}.
+For a firm $i$ observed in fiscal year $t$, the target for horizon $h$ is $y^{(h)}_{i,t}=1$ if the firm fails within $h$ years after $t$, and $0$ otherwise.
+The model outputs a probability $\hat{p}^{(h)}_{i,t}$, which we call the \emph{risk score}.
+\emph{Assessment} means estimating this score for the current year, \emph{forecasting} means estimating it for horizons $h>1$, and \emph{management} means identifying which ratios to change, and by how much, to bring the score down.
+
+\subsection*{Concept drift and adaptive windowing}
+
+Concept drift occurs when the joint distribution of inputs and outcome changes over time~\cite{Gama2014,Lu2019}.
+Common responses are periodic retraining on all data, retraining on a sliding window, weighting observations by age, and detection-triggered updates.
+ADWIN (adaptive windowing) keeps a window of recent values of a monitored quantity, such as the loss of a model, and signals a change when two sub-windows have significantly different means; its single parameter $\delta$ bounds the false-alarm rate~\cite{BifetGavalda2007}.
+The Hoeffding adaptive tree is an incremental decision tree that uses ADWIN internally to replace sub-trees that have become outdated~\cite{BifetGavalda2009}.
+
+\subsection*{Shapley explanations and counterfactual advice}
+
+SHAP assigns to each feature of one prediction its Shapley value, so that the values add up to the difference between the prediction and a baseline~\cite{LundbergLee2017}.
+For tree ensembles the values can be computed exactly and quickly with TreeSHAP, and their mean absolute value over many predictions gives a global importance ranking~\cite{Lundberg2020}.
+A counterfactual explanation answers the question of what would have to change for the decision to change; if the change is feasible for the person or firm concerned, it provides \emph{recourse}~\cite{Ustun2019,Karimi2022}.
+Recourse is \emph{robust} to model updates if it remains valid when the model is retrained on new data~\cite{Upadhyay2021,Rawal2020}.
+
+\section{Related Work}\label{sec:RelatedWork}
+
+\subsection*{Statistical and machine learning prediction of bankruptcy}
+
+Altman~\cite{Altman1968} introduced the multivariate ratio model, Ohlson~\cite{Ohlson1980} recast the problem as logistic regression, and Shumway~\cite{Shumway2001} showed that a discrete-time hazard model, which uses every firm-year rather than one observation per firm, forecasts more accurately.
+Kumar and Ravi~\cite{KumarRavi2007} reviewed the move to intelligent techniques, and Barboza et al.~\cite{Barboza2017} found that bagging, boosting and random forests beat discriminant analysis and logistic regression on American data.
+Zi\k{e}ba et al.~\cite{Zieba2016} introduced gradient-boosted tree ensembles with synthetic features on the Polish data that we also use, and reported area under the ROC curve (ROC-AUC) of 0.959, 0.944 and 0.940 for the first three files.
+Lombardo et al.~\cite{Lombardo2022} released the American dataset, defined a chronological split (training up to 2011, validation 2012--2014, test 2015--2018) and benchmarked classical and neural models.
+Pellegrino et al.~\cite{Pellegrino2024} proposed a multi-head long short-term memory (LSTM) network that models each accounting variable over a window of years and found four years to be the best window length.
+We regard this work as the closest state of the art on the American data.
+These studies aim at the most accurate model for a fixed split.
+In our study we keep a strong but standard learner fixed and study what happens around it when it is updated every year: the update policy, the explanations and the advice.
+
+\subsection*{Explainable models for credit and distress risk}
+
+Explainability is a recognised requirement for AI in regulated domains~\cite{BarredoArrieta2020}.
+Bussmann et al.~\cite{Bussmann2021} combined XGBoost with Shapley values and correlation networks to explain the credit scores of small and medium enterprises.
+Lundberg et al.~\cite{Lundberg2020} showed that combining many exact local explanations reveals global structure and can be used to monitor a deployed model.
+Studies of this kind explain one trained model.
+We study a sequence of models, one per year, and ask how much their explanations agree with each other and whether changes in explanations signal changes in accuracy.
+
+\subsection*{Learning under concept drift}
+
+Surveys of concept drift adaptation~\cite{Gama2014,Lu2019} describe the strategies listed in \Cref{sec:Background} and recommend prequential evaluation, in which each new batch is first used for testing and then for training.
+ADWIN~\cite{BifetGavalda2007} and the Hoeffding adaptive tree~\cite{BifetGavalda2009} are standard tools, available in the River library~\cite{Montiel2021}.
+We use these tools inside a yearly batch process and test, by ablation, whether the detector contributes anything beyond simple time-decay weighting.
+
+\subsection*{Counterfactual advice and its robustness}
+
+Ustun et al.~\cite{Ustun2019} formalised actionable recourse, and Karimi et al.~\cite{Karimi2022} surveyed the field.
+Rawal et al.~\cite{Rawal2020} showed that recourse produced by current methods is often invalidated by model updates caused by data shifts, and Upadhyay et al.~\cite{Upadhyay2021} proposed a method to generate recourse that is robust to such updates.
+These works use credit, recidivism and similar datasets.
+We measure how often counterfactual plans for enterprises remain valid after the real yearly retraining of a distress model.
+
+\subsection*{Software engineering for machine learning}
+
+Amershi et al.~\cite{Amershi2019} reported that data management and model evolution make ML components different from other software, Sculley et al.~\cite{Sculley2015} described the technical debt that ML systems accumulate, and Breck et al.~\cite{Breck2017} proposed tests for data, models and monitoring.
+We follow these recommendations: data checks are written as automated tests, and every reported number is produced by versioned scripts.
+
+\subsection*{Room for this study}
+
+To our knowledge, no earlier study of bankruptcy or distress prediction evaluates, within one design, the update policy of the model, the stability of its explanations across updates and the durability of counterfactual advice across updates, on public data with a full replication package.
+This combination is what an engineer needs to know before putting such a component into regular service, and it is what this paper provides.
+
+\section{Method}\label{sec:Method}
+
+\subsection*{Research goal and questions}
+
+The goal stated in \Cref{sec:Introduction} is decomposed into five research questions (RQs).
+\begin{itemize}
+ \item \textbf{RQ1 (assessment and forecasting).} How do time-decay retraining and alternative update strategies compare in discrimination and calibration at horizons of one, two and three years?
+ This question tells an engineer which update policy to put into service.
+ \item \textbf{RQ2 (adaptation mechanism).} Which part of the adaptive update rule produces its effect, and how sensitive is it to its parameters?
+ An engineer should keep only the parts of a component that pay for themselves.
+ \item \textbf{RQ3 (explanation stability).} How stable are SHAP explanations across yearly updates, and do changes in explanations signal changes in accuracy?
+ Analysts should know whether the reasons they are given today will still hold next year.
+ \item \textbf{RQ4 (management support).} Can SHAP-guided counterfactual plans lower the predicted risk with few changes, and how many plans remain valid after the next yearly update?
+ Advice that the next model rejects is of little use to a manager.
+ \item \textbf{RQ5 (second dataset).} Does the predictive core reach the accuracy level reported for an independent benchmark, and how do accuracy and explanations change across forecast horizons?
+ This question checks that RQ1--RQ4 do not rest on one dataset alone.
+\end{itemize}
+
+\subsection*{Research method / procedure}
+
+We followed design science~\cite{Hevner2004,Wieringa2014}: the problem was analysed (\Cref{sec:Introduction}), an artefact was designed (XAES), and the artefact was evaluated in a computational experiment that we report following the ACM SIGSOFT Empirical Standards for engineering research and for data science~\cite{ralph2021empirical}.
+
+\paragraph{Design of XAES.}
+\Cref{fig:architecture} shows the layers of XAES.
+The \emph{data layer} loads the files, checks their SHA-256 checksums and runs integrity checks.
+The \emph{feature layer} divides every item by total assets, adds the logarithm of total assets and the ratio of market value to current liabilities, winsorises each feature at its 1st and 99th percentiles, and builds the targets for $h\in\{1,2,3\}$.
+The \emph{predictive core} is an XGBoost classifier~\cite{ChenGuestrin2016} retrained every year with time-decay sample weights.
+The \emph{drift controller} feeds the squared errors (Brier losses) of the model in service on each newly resolved year to ADWIN and shortens the half-life of the weights after a detection.
+The \emph{explanation layer} computes exact TreeSHAP values~\cite{Lundberg2020} and compares the global importance profile with that of the previous year.
+The \emph{prescriptive layer} produces counterfactual plans and checks them against the next model.
+The \emph{monitoring layer} records metrics, calibration and model versions.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\textwidth]{fig_architecture.pdf}
+ \caption{Architecture of XAES. The orange arrow is the feedback loop through which the drift controller changes the forgetting rate of the predictive core}\label{fig:architecture}
+\end{figure}
+
+\paragraph{Update rule.}
+When year $T$ is forecast at horizon $h$, outcomes are known only for years $t\le T-h$.
+The model is trained on these years with weights
+\begin{equation}
+ w_{i,t}=0.5^{\,(T-h-t)/H},
+\end{equation}
+so the newest resolved year has weight 1 and a year $H$ years older has weight 0.5.
+The half-life $H$ is 4 years by default and 1.5 years for the two updates that follow an ADWIN signal ($\delta=0.002$).
+Listing~\ref{listing:update} shows the core of the rule.
+
+\begin{listing}[htbp]
+\caption{Core of the XAES update rule (simplified from \texttt{xaes/models.py} and \texttt{experiments/run\_us\_prequential.py})}
+\label{listing:update}
+\begin{minted}{python}
+def decay_weights(years, ref_year, half_life):
+    # newest resolved year -> weight 1; half_life years older -> 0.5
+    return 0.5 ** ((ref_year - years) / half_life)
+
+for T in range(2004, 2019):                  # test year
+    ref = T - h                               # newest year with a known outcome
+    losses = (pred[ref] - y[year == ref]) ** 2
+    ctrl.update(losses, ref)                  # ADWIN on per-firm Brier losses
+    tr = year <= ref
+    w = decay_weights(year[tr], ref, ctrl.half_life())  # 4.0, or 1.5 after drift
+    model = XGBClassifier(**XGB_PARAMS).fit(X[tr], y[tr], sample_weight=w)
+    pred[T] = model.predict_proba(X[year == T])[:, 1]
+\end{minted}
+\end{listing}
+
+\paragraph{Data.}
+\Cref{tab:data} summarises the two datasets.
+In the public American file the status label is constant within a company: every row of a company that later filed for bankruptcy is labelled \emph{failed}.
+Since the last fiscal year of a failed company is the year before its filing~\cite{Lombardo2022}, we set $y^{(h)}_{i,t}=1$ if company $i$ failed and $t$ lies within the last $h$ observed years of that company.
+The file contains 8,971 distinct company identifiers; Lombardo et al. report 8,262 companies~\cite{Lombardo2022}, and we did not try to reconcile the two counts.
+Among the identifiers, 609 belong to companies that failed.
+Variable X17 (total liabilities) equals X14 (total current liabilities) in every record, so we dropped it.
+
+\begin{table}[ht]
+ \caption{Datasets used in the study}
+ \label{tab:data}
+ \centering
+ \footnotesize
+ \begin{tabularx}{\textwidth}{lXX}
+  \toprule
+   & American companies~\cite{Lombardo2022} & Polish companies~\cite{Tomczak2016data,Zieba2016} \\
+  \midrule
+  Records & 78,682 firm-years, 1999--2018 & 43,405 firm-years in 5 files \\
+  Companies & 8,971 identifiers (609 failed) & not identified (anonymised) \\
+  Variables & 18 accounting items (X1--X18) & 64 financial ratios (X1--X64) \\
+  Positives & $h=1$: 609; $h=2$: 1,203; $h=3$: 1,768 & 271, 400, 495, 515, 410 (3.9--6.9\%) \\
+  Missing values & none & present in 23,438 records \\
+  Use in this study & RQ1--RQ4 (year by year) & RQ5 (10-fold cross-validation) \\
+  Licence & CC BY 4.0 & CC BY 4.0 \\
+  \bottomrule
+ \end{tabularx}
+\end{table}
+
+\paragraph{Strategies compared (RQ1).}
+All tree-based strategies use the same XGBoost settings (300 trees, depth 4, learning rate 0.05; full list in the replication package).
+\textbf{S0 Static} is trained once on the years before the first test year and never updated.
+\textbf{S1 Expanding} is retrained every year on all resolved years with equal weights.
+\textbf{S2 Sliding} is retrained every year on the last five resolved years.
+\textbf{S3 XAES} is the proposed rule.
+\textbf{L1 Logistic} is a logistic regression on the same standardised ratios, retrained every year in the expanding manner, in the spirit of Ohlson~\cite{Ohlson1980}.
+\textbf{O1 Hoeffding adaptive tree} is an online learner from River~\cite{Montiel2021,BifetGavalda2009} with default settings, which predicts each year and then learns from the newly resolved year.
+
+\paragraph{Evaluation protocol (RQ1, RQ2).}
+We used prequential evaluation over the test years 2004--2018~\cite{Gama2014}: each year is predicted with a model trained only on outcomes known at that time, and then becomes training data.
+With three horizons this gives 45 blocks.
+In each block we computed ROC-AUC, the area under the precision--recall curve (PR-AUC), which is more informative under strong class imbalance~\cite{Saito2015}, the Brier score, the expected calibration error (ECE) with ten equal-frequency bins~\cite{Guo2017}, and the recall of failed firms when 5\% of healthy firms are flagged.
+Following Dem\v{s}ar~\cite{Demsar2006}, we compared the six strategies over the 45 blocks with the Friedman test and then compared S3 with each other strategy using the Wilcoxon signed-rank test with Holm's correction~\cite{Holm1979}.
+As the effect size we report the Vargha--Delaney $\hat{A}_{12}$~\cite{VarghaDelaney2000}, recommended for software engineering experiments~\cite{ArcuriBriand2014,KitchenhamMadeyski17ESE}; here it is the probability that S3 is better than the other strategy in a randomly chosen pair of blocks, with 0.5 meaning no difference.
+For RQ2 we re-ran S3 with the ADWIN switch disabled (half-life 4 in all years) and with faster (2 and 1 years) and slower (8 and 2 years) forgetting.
+
+\paragraph{Explanation stability (RQ3).}
+For every block we computed TreeSHAP values of the S3 model on the test year (on a random sample of 3,000 records when the year was larger) and ranked the features by mean absolute SHAP value.
+For consecutive years we computed Kendall's $\tau$ between the importance vectors and the attribution shift, defined as the $L_1$ distance between the normalised importance profiles (0 means identical, 2 means disjoint).
+We then computed Spearman's correlation between the attribution shift and the absolute change in ROC-AUC between the same two years.
+
+\paragraph{Counterfactual plans (RQ4).}
+For $h=1$, the alert threshold $\tau$ in each year is the 95th percentile of the scores of the training records.
+From the firms flagged above $\tau$ we drew 40 at random per test year (600 in total).
+For each firm the search takes the three actionable features that raise its risk the most according to SHAP and moves them, one after another and in ten steps each, towards the median of healthy firms, until the score falls below $\tau$.
+Firm size, industry and market-value features are treated as not actionable.
+A plan is \emph{valid} if it brings the score below $\tau$; its \emph{sparsity} is the number of features changed.
+A plan is \emph{temporally robust} if the changed firm is still below the same $\tau$ under the model of the following year.
+Plans issued in 2018 have no following model, so 560 plans were checked for robustness.
+
+\paragraph{Second dataset (RQ5).}
+On each Polish file we ran stratified 10-fold cross-validation, as Zi\k{e}ba et al. did~\cite{Zieba2016}, with the XAES core (XGBoost handles missing values natively) and with logistic regression (median imputation, winsorising).
+We also trained the core on each file and tested it on every other file, which gives a $5\times5$ cross-horizon matrix, and compared SHAP rankings across horizons with Kendall's $\tau$.
+
+\paragraph{Engineering and reproducibility.}
+XAES is written in Python 3.13 with XGBoost, SHAP, River, scikit-learn, SciPy and pandas, with versions pinned in the replication package.
+Twelve automated tests check the metrics against known cases, the additivity of SHAP values, the nesting of horizon targets, the reaction of the drift controller to an abrupt change, the immutability of non-actionable features in counterfactual plans, the record counts of the Polish files and the integrity report of the American file.
+One test is metamorphic: ROC-AUC must not change under a monotone transformation of the scores.
+All random seeds are fixed (seed 42).
+A full run takes a few minutes on a two-core machine, and a second run reproduced the prequential results exactly.
+The code was developed with the help of an AI assistant (see the declaration at the end of the paper); every module was reviewed by the authors and is covered by the tests above.
+
+\section{Results}\label{sec:Results}
+
+\subsection*{RQ1: Assessment and forecasting accuracy under drift}
+
+\Cref{tab:us} gives the mean metrics over the 15 test years, and \Cref{fig:aucyear} shows ROC-AUC year by year.
+The Friedman test rejected equal performance for all four main metrics (ROC-AUC $\chi^2=194.8$, PR-AUC $\chi^2=194.4$, Brier $\chi^2=166.6$, ECE $\chi^2=95.5$; $p<0.001$ in every case).
+S3 had the best mean rank for ROC-AUC (1.67, against 2.14 for S1 and 2.26 for S2), for PR-AUC (1.73, against 1.88 for S2 and 2.48 for S1), for the Brier score (1.49) and for ECE (2.22).
+
+\begin{table}[ht]
+ \caption{Mean prequential metrics over the test years 2004--2018 (American data). Best value per horizon in bold. Rec@5\% is the recall of failed firms when 5\% of healthy firms are flagged}
+ \label{tab:us}
+ \centering
+ \footnotesize
+ \begin{tabular}{llccccc}
+  \toprule
+  $h$ & Strategy & ROC-AUC $\uparrow$ & PR-AUC $\uparrow$ & Brier $\downarrow$ & ECE $\downarrow$ & Rec@5\% $\uparrow$ \\
+  \midrule
+  % generated by experiments/make_tables.py
+\multirow{6}{*}{1} & S3 XAES (proposed) & \textbf{0.866} & \textbf{0.155} & \textbf{0.0092} & \textbf{0.0048} & \textbf{0.486} \\
+ & S1 Expanding retrain & 0.863 & 0.129 & 0.0094 & 0.0055 & 0.468 \\
+ & S2 Sliding window & 0.855 & 0.152 & 0.0093 & 0.0050 & 0.439 \\
+ & S0 Static & 0.760 & 0.035 & 0.0099 & 0.0082 & 0.203 \\
+ & L1 Logistic ratios & 0.618 & 0.021 & 0.0099 & 0.0053 & 0.136 \\
+ & O1 Hoeffding adaptive tree & 0.500 & 0.010 & 0.0099 & 0.0061 & 0.000 \\
+\midrule
+\multirow{6}{*}{2} & S3 XAES (proposed) & \textbf{0.830} & \textbf{0.154} & \textbf{0.0173} & \textbf{0.0084} & \textbf{0.366} \\
+ & S1 Expanding retrain & 0.829 & 0.130 & 0.0176 & 0.0092 & 0.365 \\
+ & S2 Sliding window & 0.825 & 0.139 & 0.0176 & 0.0094 & 0.366 \\
+ & S0 Static & 0.731 & 0.052 & 0.0185 & 0.0157 & 0.168 \\
+ & L1 Logistic ratios & 0.613 & 0.037 & 0.0184 & 0.0092 & 0.144 \\
+ & O1 Hoeffding adaptive tree & 0.568 & 0.022 & 0.0186 & 0.0108 & 0.036 \\
+\midrule
+\multirow{6}{*}{3} & S3 XAES (proposed) & \textbf{0.803} & 0.141 & \textbf{0.0246} & \textbf{0.0117} & \textbf{0.325} \\
+ & S1 Expanding retrain & 0.799 & 0.126 & 0.0248 & 0.0128 & 0.296 \\
+ & S2 Sliding window & 0.800 & \textbf{0.143} & 0.0247 & 0.0130 & 0.304 \\
+ & S0 Static & 0.653 & 0.051 & 0.0260 & 0.0219 & 0.131 \\
+ & L1 Logistic ratios & 0.607 & 0.047 & 0.0257 & 0.0130 & 0.131 \\
+ & O1 Hoeffding adaptive tree & 0.526 & 0.029 & 0.0264 & 0.0173 & 0.030 \\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\textwidth]{fig_auc_by_year.pdf}
+ \caption{ROC-AUC of each strategy in each test year. The dotted line marks the only year (2013) in which ADWIN signalled drift; the online baseline O1 is omitted for readability}\label{fig:aucyear}
+\end{figure}
+
+\Cref{tab:stats} gives the pairwise comparisons.
+The static model S0 lost most: the S3 model was better in all 45 blocks in ROC-AUC, and $\hat{A}_{12}=0.91$.
+Its loss grew with time: averaged over the three horizons, S0 reached ROC-AUC 0.709 in 2004--2008, 0.736 in 2009--2013 and 0.698 in 2014--2018, while S3 reached 0.764, 0.861 and 0.873.
+The logistic regression L1 stayed between 0.607 and 0.618, which shows how much a linear model on these ratios misses.
+The online tree O1 performed worst; at $h=1$ it produced a constant score (ROC-AUC 0.500), because with about one failure per hundred records it did not grow useful splits under default settings.
+Against the two retraining strategies the advantage of S3 was statistically significant for most metrics but small.
+In ROC-AUC, S3 beat S1 in 29 of 45 blocks ($p_{\mathrm{Holm}}=0.036$, $\hat{A}_{12}=0.52$) and S2 in 31 blocks ($p_{\mathrm{Holm}}=0.002$, $\hat{A}_{12}=0.54$).
+In PR-AUC, S3 beat S1 in 35 blocks ($p_{\mathrm{Holm}}<0.001$, $\hat{A}_{12}=0.57$) but did not differ from S2 ($p_{\mathrm{Holm}}=0.341$).
+
+\begin{table}[ht]
+ \caption{S3 XAES compared with each other strategy over 45 year-horizon blocks: Holm-corrected Wilcoxon $p$-values and Vargha--Delaney $\hat{A}_{12}$ (probability that S3 is better; 0.5 = no difference)}
+ \label{tab:stats}
+ \centering
+ \footnotesize
+ \begin{tabular}{lcccccccc}
+  \toprule
+  & \multicolumn{2}{c}{ROC-AUC} & \multicolumn{2}{c}{PR-AUC} & \multicolumn{2}{c}{Brier} & \multicolumn{2}{c}{ECE} \\
+  \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+  S3 vs & $p$ & $\hat{A}_{12}$ & $p$ & $\hat{A}_{12}$ & $p$ & $\hat{A}_{12}$ & $p$ & $\hat{A}_{12}$ \\
+  \midrule
+  % generated by experiments/make_tables.py
+S1 Expanding retrain & 0.036 & 0.52 & $<$0.001 & 0.57 & $<$0.001 & 0.52 & $<$0.001 & 0.59 \\
+S2 Sliding window & 0.002 & 0.54 & 0.341 & 0.51 & 0.003 & 0.51 & 0.019 & 0.57 \\
+S0 Static & $<$0.001 & 0.91 & $<$0.001 & 0.96 & $<$0.001 & 0.54 & $<$0.001 & 0.81 \\
+L1 Logistic ratios & $<$0.001 & 0.99 & $<$0.001 & 0.98 & $<$0.001 & 0.54 & 0.035 & 0.61 \\
+O1 Hoeffding adaptive tree & $<$0.001 & 1.00 & $<$0.001 & 1.00 & $<$0.001 & 0.55 & $<$0.001 & 0.68 \\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+All scores were well calibrated in absolute terms (ECE below 0.012 for S3 at every horizon), which matters because the score is meant to be read as a probability.
+Accuracy fell with the horizon, as expected: the ROC-AUC of S3 was 0.866 at one year, 0.830 at two years and 0.803 at three years.
+
+\subsection*{RQ2: What produces the effect of adaptation}
+
+ADWIN signalled drift only once per horizon, in test year 2013, when the outcomes of 2012, 2011 and 2010 became known for $h=1$, 2 and 3.
+The shorter half-life was therefore used in 2 of the 15 yearly updates of each horizon.
+\Cref{tab:ablation} shows that switching the detector off did not reduce accuracy; the mean ROC-AUC was even slightly higher (0.8336 against 0.8327, $p=0.116$).
+Faster or slower forgetting changed the mean ROC-AUC by less than 0.003, and none of the differences was significant.
+Since S1 is the same learner with equal weights (an infinite half-life), the comparison of S3 with S1 in RQ1 isolates the effect of time-decay weighting, and the ablation shows that this effect does not depend on the detector.
+
+\begin{table}[ht]
+ \caption{Ablation and sensitivity of the S3 update rule (American data; means over 45 blocks). Half-lives in years: without drift / after drift. $p$: Wilcoxon test of ROC-AUC against the proposed setting}
+ \label{tab:ablation}
+ \centering
+ \footnotesize
+ \begin{tabular}{lccccc}
+  \toprule
+  Variant & ROC-AUC & PR-AUC & Brier & ECE & $p$ \\
+  \midrule
+  % generated by experiments/make_tables.py
+Proposed: 4 / 1.5 (ADWIN switch on) & 0.8327 & 0.1500 & 0.01705 & 0.00831 & -- \\
+Ablation: 4 / 4 (switch off) & 0.8336 & 0.1489 & 0.01705 & 0.00840 & 0.116 \\
+Faster forgetting: 2 / 1 & 0.8299 & 0.1470 & 0.01705 & 0.00832 & 0.117 \\
+Slower forgetting: 8 / 2 & 0.8319 & 0.1460 & 0.01709 & 0.00846 & 0.401 \\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+\subsection*{RQ3: Stability of explanations across updates}
+
+\Cref{fig:shapglobal} shows the global importance of the features for the last model ($h=1$, test year 2018).
+Retained earnings to total assets, one of the ratios of Altman's original model~\cite{Altman1968}, and long-term debt to total assets were by far the strongest drivers (mean $|$SHAP$|$ 0.68 and 0.62 on the log-odds scale), followed by EBIT and net income to total assets (0.29 and 0.27).
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.6\textwidth]{fig_shap_global.pdf}
+ \caption{Ten most important features of the S3 model for $h=1$ in test year 2018 (mean absolute TreeSHAP value)}\label{fig:shapglobal}
+\end{figure}
+
+\Cref{fig:shapstab} shows how the rankings moved.
+Over the 42 pairs of consecutive years, Kendall's $\tau$ between importance vectors averaged 0.69 and fell as low as 0.36; the mean attribution shift was 0.16.
+The largest shifts occurred in 2014 for $h=1$ and in 2005 for $h=2$ and $h=3$.
+Retained earnings to total assets was one of the two leading features in every year and at every horizon.
+Long-term debt to total assets joined it from 2008--2009 onwards, but in 2006 it ranked only 7th for $h=2$ and 18th for $h=3$, and the features below these two moved by several ranks.
+The attribution shift was not related to the change in accuracy between the same years (Spearman $\rho=0.02$, $p=0.91$, $n=42$).
+A large change in the explanation therefore does not mean that the model has become worse, and a stable explanation does not mean that it has stayed equally good.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\textwidth]{fig_shap_stability.pdf}
+ \caption{Left: Kendall's $\tau$ between the SHAP importance rankings of consecutive yearly models. Right: yearly rank of the five features that were most important in 2018 ($h=1$)}\label{fig:shapstab}
+\end{figure}
+
+\subsection*{RQ4: Counterfactual plans and their durability}
+
+Of the 600 plans, 598 (99.7\%) brought the score below the alert threshold.
+The median score of the selected firms fell from 0.055 to 0.019.
+Plans were short: 544 changed one feature, 52 changed two and 4 changed three (mean 1.1).
+Retained earnings to total assets appeared in 357 plans and long-term debt to total assets in 128.
+Of the 560 plans that could be checked, 450 (80.4\%) were still valid under the next year's model; the share varied between years (\Cref{fig:recourse}).
+Plans that changed one feature were robust in 80.6\% of cases and plans that changed two features in 76.1\%.
+Only 10.5\% of the firms selected for plans actually failed within a year, which reflects the low base rate: the threshold flags the riskiest 5\% of firms, most of which survive.
+We also computed the size of each change relative to the interquartile range of the feature.
+This measure was extremely skewed (median 0.001, mean 164), because some ratios have very narrow interquartile ranges, so we do not use it as evidence.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.55\textwidth]{fig_recourse.pdf}
+ \caption{Share of counterfactual plans issued in a given year that remain valid under the model of the following year ($h=1$)}\label{fig:recourse}
+\end{figure}
+
+\subsection*{RQ5: Second dataset and forecast horizons}
+
+\Cref{tab:polish} and \Cref{fig:polish} give the results on the Polish data.
+The XAES core reached a mean ROC-AUC between 0.934 and 0.958, against 0.735--0.844 for logistic regression.
+For the first three files, which Zi\k{e}ba et al. evaluated with the same 10-fold protocol and reported ROC-AUC of 0.959, 0.944 and 0.940 for their ensemble with synthetic features~\cite{Zieba2016}, our core reached 0.954, 0.934 and 0.937 without synthetic features.
+Our folds differ from theirs, so we read this as reaching the same level rather than as a ranking.
+Accuracy did not fall steadily with the horizon: it was lowest for the four-year file and highest for the one-year file.
+Across files, ROC-AUC ranged from 0.811 (trained on the one-year file, tested on the four-year file) to 0.974 (trained on the two-year file, tested on the one-year file).
+The ratio of operating profit to financial expenses (X27) was the most important feature in all five files, but the rest of the ranking changed with the horizon: Kendall's $\tau$ between files ranged from 0.36 (five-year against four-year) to 0.73 (three-year against two-year).
+
+\begin{table}[ht]
+ \caption{Polish data, stratified 10-fold cross-validation (means; standard deviation of ROC-AUC in brackets). File $i$\,year.arff contains firms whose status was observed $6-i$ years later}
+ \label{tab:polish}
+ \centering
+ \footnotesize
+ \begin{tabular}{lcccccc}
+  \toprule
+  File & Horizon (years) & ROC-AUC XAES core & ROC-AUC logistic & PR-AUC & Brier & ECE \\
+  \midrule
+  % generated by experiments/make_tables.py
+1year.arff & 5 & 0.954 (0.013) & 0.785 & 0.782 & 0.0149 & 0.0089 \\
+2year.arff & 4 & 0.934 (0.020) & 0.735 & 0.697 & 0.0193 & 0.0108 \\
+3year.arff & 3 & 0.937 (0.015) & 0.747 & 0.679 & 0.0248 & 0.0115 \\
+4year.arff & 2 & 0.945 (0.015) & 0.766 & 0.741 & 0.0239 & 0.0121 \\
+5year.arff & 1 & 0.958 (0.017) & 0.844 & 0.811 & 0.0263 & 0.0137 \\
+  \bottomrule
+ \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\textwidth]{fig_polish.pdf}
+ \caption{Polish data. Left: ROC-AUC (mean and standard deviation over 10 folds) by forecast horizon. Right: ROC-AUC when the core is trained on one horizon and tested on another}\label{fig:polish}
+\end{figure}
+
+\subsection*{Data integrity}
+
+The integrity checks, which run as tests, gave an unexpected result for the American file.
+Current assets did not exceed total assets in only 28.1\% of records.
+EBITDA equalled EBIT plus depreciation and amortisation in 0.02\% of records, and gross profit equalled net sales minus cost of goods sold in 0.01\%.
+Retained earnings, EBITDA and gross profit were never negative, while net income was negative in 36.2\% of records and EBIT in 51.2\%.
+These patterns suggest that the public release transforms some variables, possibly as part of anonymisation; the dataset paper does not describe such a step~\cite{Lombardo2022}.
+The predictive results do not depend on the meaning of the variables, but the names of the drivers in \Cref{fig:shapglobal} and in the plans do.
+
+\section{Discussion}\label{sec:Discussion}
+
+\subsection*{Answers to the research questions}
+
+\textbf{RQ1.}
+Regular updating matters much more than the way of updating.
+Any yearly retraining strategy beat the static model by a wide margin, and the margin widened over time, which is consistent with drift in the relation between ratios and failure~\cite{Gama2014}.
+Time-decay retraining was the best of the retraining strategies, but its advantage over plain expanding retraining was small ($\hat{A}_{12}$ between 0.52 and 0.59), so a team that already retrains every year should not expect a large improvement from switching.
+
+\textbf{RQ2.}
+The detector contributed nothing that we could measure.
+ADWIN fired once, in 2013, a few years after the financial crisis of 2007--2008, which is plausible, yet the shorter half-life it triggered did not change accuracy.
+This is a negative result, and we report it as such: in a yearly batch setting gradual forgetting already does the work that detection is meant to do.
+The detector may still be useful as a monitoring signal for people rather than as a control signal for the model.
+
+\textbf{RQ3.}
+Explanations of successive models were similar but far from identical.
+Because the shift in explanations did not track the change in accuracy, explanation monitoring and performance monitoring answer different questions and both are needed.
+For analysts this means that the leading drivers are fairly reliable from year to year, while the ranks of the minor drivers should not be read as stable facts about the firm.
+
+\textbf{RQ4.}
+Counterfactual plans were easy to find and short, but one in five failed under the next model.
+This agrees with the warnings of Rawal et al.~\cite{Rawal2020} and Upadhyay et al.~\cite{Upadhyay2021} and shows that the effect also appears with real yearly retraining on enterprise data.
+Because the plans move the firm only just below the threshold, a small change of the model is enough to undo them.
+A simple remedy, which we did not test, is to aim for a margin below the threshold; methods that build in robustness~\cite{Upadhyay2021} are another.
+The plans are statements about the model, not causal statements about the firm, and a change that is small for the model may be large in practice.
+
+\textbf{RQ5.}
+On the Polish benchmark the core reached the level reported by Zi\k{e}ba et al.~\cite{Zieba2016} without their synthetic features, so the core is a reasonable learner and the findings of RQ1--RQ4 are not an artefact of a weak model.
+The cross-horizon matrix and the changing SHAP rankings show that a model for one horizon should not be reused for another without retraining.
+
+\subsection*{Comparison with the state of the art}
+
+The closest state of the art on the American data is the multi-head LSTM of Pellegrino et al.~\cite{Pellegrino2024}, evaluated on a fixed chronological split.
+We did not compare ROC-AUC values with theirs, because our year-by-year protocol, our multi-horizon targets and our feature transformation differ from their setting, and a direct comparison of numbers would be misleading.
+The contribution of this paper is not a more accurate classifier.
+It concerns what an engineer needs to know about a classifier of this kind once it is updated every year: which update rule to use, which parts of it to keep, how far explanations can be trusted from one version to the next, and how long advice remains valid.
+None of these questions is answered by a single-split benchmark.
+
+\subsection*{Implications}
+
+\emph{For practitioners}, the results suggest a simple configuration: retrain every year with time-decay weights, keep a drift detector as an alarm for people rather than as a switch for the model, recompute and compare explanations after each update, and re-check every open plan against the new model before it is communicated.
+In the setting of digital transformation, these steps can be automated in the same pipeline that retrains the model.
+\emph{For researchers}, the results show that explanation stability and recourse durability can be measured cheaply on public data, and that both are far from perfect; methods that produce stable explanations and durable advice under regular retraining are needed.
+
+\subsection*{Threats to validity}
+
+\paragraph{Construct validity.}
+Bankruptcy filing is a narrow proxy for economic sustainability and leaves out environmental, social and many economic aspects.
+Our targets for $h>1$ rely on the assumption that the last fiscal year of a failed company precedes its filing, as stated by the dataset authors~\cite{Lombardo2022}.
+The integrity checks show that several American variables do not behave like the accounting items they are named after, so interpretations of drivers and plans in terms of named ratios may be wrong even if the predictive results are not.
+
+\paragraph{Internal validity.}
+Hyperparameters of XGBoost and of the update rule were set once and not tuned for each strategy; tuning could change the small differences between S1, S2 and S3, but not the large gap to S0.
+The online baseline O1 used default settings and is weak; a tuned online learner might do better.
+SHAP values were computed on samples of at most 3,000 records per year, and plans were generated for a random sample of 40 firms per year.
+
+\paragraph{Conclusion validity.}
+The 45 blocks are not independent, because consecutive years share most of their training data, so the $p$-values should be read as indicative; we therefore report effect sizes and win counts as well.
+The second run reproduced the prequential results exactly, which removes doubt about randomness in a given environment but not about other library versions.
+
+\paragraph{External validity.}
+Both datasets cover larger companies with formal financial statements, one in the United States and one in Poland.
+Small enterprises, other accounting regimes and the economy of Kyrgyzstan, which motivates our work, are not covered, and the results should be checked on such data before they are applied there.
+
+\section{Conclusions}\label{sec:Conclusions}
+
+We set out to engineer and evaluate an ML component that assesses, forecasts and helps manage the economic sustainability of enterprises, and to find out whether its forecasts, explanations and advice stay dependable while the model is updated every year.
+We built XAES and evaluated it year by year on 78,682 firm-year records of American listed companies and with cross-validation on 43,405 records of Polish companies.
+Regular retraining was essential and time-decay weighting was the best way to do it, although its advantage over plain retraining was small; the drift detector added nothing measurable.
+Explanations changed noticeably between versions without tracking accuracy, and about one counterfactual plan in five did not survive the next update.
+The integrity checks showed that the public American data must be interpreted with care.
+
+Future work will follow four directions: applying XAES to financial statements of enterprises in Kyrgyzstan as such data become available in digital form; replacing the bankruptcy proxy with a broader measure of sustainability; generating counterfactual plans with a safety margin or with built-in robustness and measuring their durability; and studying with analysts how explanation drift affects their trust and decisions.
+
+\subsection*{Acknowledgment}
+
+We are grateful to our colleagues on this project and to the participants in the evaluation process for productive discussions and for their contributions to the improvement of this work.
+We also thank the authors of the American and Polish bankruptcy datasets for releasing them under an open licence, and the developers of the open-source libraries on which XAES is built.
+
+\Funding{This research received no external funding.}
+
+\Data{All data and code used in this paper are available in the replication package at https://github.com/guli02/e-informatica (release v1.0.0). The package contains the two datasets, redistributed unchanged under CC BY 4.0 with SHA-256 checksums; the XAES library; the experiment, analysis, table and figure scripts; the automated tests; and every result file from which the numbers in this paper were taken. Code is released under the MIT licence.}
+
+\CompetingInterests{The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.}
+
+\Credits{
+ Gulzat Elebesova: Conceptualization, Methodology, Software, Formal analysis, Investigation, Data curation, Visualization, Writing – original draft, Project administration.
+ Aigul Dzhekshenova: Conceptualization, Methodology, Validation, Investigation, Resources, Writing – original draft, Writing – review and editing.
+}
+
+\AIDeclaration{During the preparation of this work, the authors used Claude (Anthropic), a large language model, to help write and test the analysis code, to search for and check literature, and to draft and edit the text. After using this tool, the authors reviewed and edited the code and the content as needed and take full responsibility for the content of the publication.}
+
+\bibliographystyle{IEEEtran_for_EI}
+\bibliography{eisej_paper}
+
+\appendix
+\makeatletter
+\def\mw@seccntformat#1{Appendix\ #1.\enspace}
+\makeatother
+
+\section{Features, settings and reproduction}\label{sec:A}
+
+\paragraph{Features of the American data.}
+Each of the accounting items X1--X18~\cite{Lombardo2022} except X10 (total assets, the denominator) and X17 (identical to X14) is divided by total assets: current assets, cost of goods sold, depreciation and amortisation, EBITDA, inventory, net income, total receivables, market value, net sales, long-term debt, EBIT, gross profit, current liabilities, retained earnings, total revenue and operating expenses.
+Two further features are the logarithm of total assets and market value divided by current liabilities, and the industry division is included as a categorical code.
+All continuous features are winsorised at the 1st and 99th percentiles of the pooled data.
+
+\paragraph{Settings.}
+XGBoost: 300 trees, maximum depth 4, learning rate 0.05, row and column subsampling 0.8, minimum child weight 5, $L_2$ regularisation 1, histogram tree method.
+Update rule: half-life 4 years without drift and 1.5 years for two updates after a drift signal; ADWIN $\delta=0.002$; sliding window of five years for S2.
+Logistic baseline: standardisation and $L_2$-regularised logistic regression ($C=1$).
+Counterfactual search: at most three features, ten steps per feature, threshold at the 95th percentile of training scores.
+
+\paragraph{Reproduction.}
+The commands below, run from the root of the replication package, repeat the whole study.
+
+{\footnotesize
+\begin{verbatim}
+python -m pip install -r requirements.txt
+python -m pytest -q tests
+python experiments/run_us_prequential.py
+python experiments/run_ablation.py
+python experiments/run_polish_cv.py
+python experiments/analyse.py
+python experiments/make_tables.py
+python experiments/make_figures.py
+\end{verbatim}
+}
+
+\end{document}

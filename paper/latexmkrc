@@ -1,0 +1,4 @@
+# Build settings for Overleaf and latexmk: LuaLaTeX with shell escape (needed by minted)
+$pdf_mode = 4;
+$lualatex = 'lualatex -shell-escape -interaction=nonstopmode %O %S';
+$bibtex_use = 2;
