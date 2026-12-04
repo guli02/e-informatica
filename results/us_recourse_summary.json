@@ -1,0 +1,26 @@
+{
+  "n_plans": 600,
+  "validity": 0.9966666666666667,
+  "mean_sparsity": 1.1,
+  "median_proximity_iqr": 0.0012201428415526002,
+  "temporal_robustness": 0.8035714285714286,
+  "n_robust_eval": 560,
+  "median_p_before": 0.0554694347083568,
+  "median_p_after": 0.0194390146061778,
+  "share_truly_distressed": 0.105,
+  "robust_by_sparsity": {
+    "1": 0.8058823529411765,
+    "2": 0.7608695652173914,
+    "3": 1.0
+  },
+  "top_features": {
+    "retained_earnings/TA": 357,
+    "long_term_debt/TA": 128,
+    "total_revenue/TA": 38,
+    "cost_of_goods_sold/TA": 25,
+    "net_sales/TA": 20,
+    "ebit/TA": 20,
+    "current_assets/TA": 17,
+    "depreciation_amortisation/TA": 17
+  }
+}

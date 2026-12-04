@@ -1,1 +1,58 @@
-# e-informatica
+# XAES — Explainable Adaptive AI for Enterprise Economic Sustainability
+
+Replication package for the article
+
+> G. Ch. Elebesova and A. A. Dzhekshenova, *Development of an Explainable Adaptive Artificial
+> Intelligence Model for Assessing, Forecasting, and Managing Enterprise Economic Sustainability
+> in the Context of Digital Transformation*, submitted to the e-Informatica Software Engineering Journal.
+
+XAES is an open-source decision-support component that (i) scores the probability that an
+enterprise falls into financial distress within h = 1, 2 or 3 years, (ii) adapts to concept
+drift with an ADWIN-controlled time-decay retraining scheme, (iii) explains every score with
+exact TreeSHAP and monitors how stable those explanations are over time, and (iv) proposes
+short counterfactual "management plans" whose robustness to the next model update is measured.
+
+## Repository layout
+
+```
+xaes/                    library code
+  data.py                loaders, SHA-256 checks, integrity tests, multi-horizon targets
+  models.py              XGBoost core, logistic baseline, time-decay weights, ADWIN controller
+  explain.py             TreeSHAP, Kendall-tau rank stability, attribution shift
+  recourse.py            SHAP-guided constrained counterfactual search, temporal robustness
+  metrics.py             ROC-AUC, PR-AUC, Brier, ECE, recall@5%FPR, Cliff's delta, A12, Holm
+experiments/
+  run_us_prequential.py  Experiment 1: year-by-year prequential evaluation (American data)
+  run_polish_cv.py       Experiment 2: 10-fold CV and horizon shift (Polish data)
+  analyse.py             Friedman, Wilcoxon + Holm, A12, recourse and SHAP summaries
+  make_figures.py        all figures of the paper (PDF)
+tests/                   12 unit, property and metamorphic tests (pytest)
+scripts/                 data download + checksums
+data/                    the two CC BY 4.0 datasets (see data/README.md)
+results/                 every number reported in the paper (CSV/JSON)
+figures/                 every figure in the paper
+```
+
+## Reproduce everything (about 3 minutes on a 2-core machine)
+
+```bash
+python -m pip install -r requirements.txt
+python -m pytest -q --cov=xaes tests
+python experiments/run_us_prequential.py
+python experiments/run_polish_cv.py
+python experiments/analyse.py
+python experiments/make_figures.py
+```
+
+All random seeds are fixed (`SEED = 42`). The results in `results/` were produced with Python 3.13
+and the package versions pinned in `requirements.txt`.
+
+## Data and licences
+
+* American bankruptcy dataset — G. Lombardo et al., *Future Internet* 14(8):244, 2022,
+  doi:10.3390/fi14080244; file taken from github.com/sowide/bankruptcy_dataset at commit
+  8bcd8db; licence CC BY 4.0.
+* Polish companies bankruptcy data — S. Tomczak, UCI Machine Learning Repository, 2016,
+  doi:10.24432/C5F600; licence CC BY 4.0.
+
+Code: MIT licence (see `LICENSE`).

@@ -1,0 +1,9 @@
+{
+  "n_records": 78682,
+  "n_ids": 8971,
+  "missing_cells": 0,
+  "share_X14_equals_X17": 1.0,
+  "share_current_assets_le_total_assets": 0.28111893444498104,
+  "share_ebitda_eq_ebit_plus_da": 0.00016522203299356906,
+  "share_gp_eq_sales_minus_cogs": 0.00013980325868686612
+}
