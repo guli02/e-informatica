@@ -14,6 +14,10 @@
 \floatsetup[table]{style=plain,capposition=top}
 \renewcommand\topfraction{.95}
 \renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85} % a page of floats only when it is nearly full (avoids half-empty pages)
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
 % \usepackage{xr-hyper} % NOT NEEDED
 \usepackage{refcount}
 \usepackage[noadjust]{cite} %<-- the option space sometimes causes problems
@@ -286,7 +290,7 @@ The \emph{explanation layer} computes exact TreeSHAP values~\cite{Lundberg2020} 
 The \emph{prescriptive layer} produces counterfactual plans and checks them against the next model.
 The \emph{monitoring layer} records metrics, calibration and model versions.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
  \centering
  \includegraphics[width=\textwidth]{fig_architecture.pdf}
  \caption{Architecture of XAES. The orange arrow is the feedback loop through which the drift controller changes the forgetting rate of the predictive core}\label{fig:architecture}
@@ -302,7 +306,7 @@ so the newest resolved year has weight 1 and a year $H$ years older has weight 0
 The half-life $H$ is 4 years by default and 1.5 years for the two updates that follow an ADWIN signal ($\delta=0.002$).
 Listing~\ref{listing:update} shows the core of the rule.
 
-\begin{listing}[htbp]
+\begin{listing}[!htbp]
 \caption{Core of the XAES update rule (simplified from \texttt{xaes/models.py} and \texttt{experiments/run\_us\_prequential.py})}
 \label{listing:update}
 \begin{minted}{python}
@@ -329,7 +333,7 @@ The file contains 8,971 distinct company identifiers; Lombardo et al. report 8,2
 Among the identifiers, 609 belong to companies that failed.
 Variable X17 (total liabilities) equals X14 (total current liabilities) in every record, so we dropped it.
 
-\begin{table}[ht]
+\begin{table}[!htbp]
  \caption{Datasets used in the study}
  \label{tab:data}
  \centering
@@ -400,7 +404,7 @@ The code was developed with the help of an AI assistant (see the declaration at 
 The Friedman test rejected equal performance for all four main metrics (ROC-AUC $\chi^2=194.8$, PR-AUC $\chi^2=194.4$, Brier $\chi^2=166.6$, ECE $\chi^2=95.5$; $p<0.001$ in every case).
 S3 had the best mean rank for ROC-AUC (1.67, against 2.14 for S1 and 2.26 for S2), for PR-AUC (1.73, against 1.88 for S2 and 2.48 for S1), for the Brier score (1.49) and for ECE (2.22).
 
-\begin{table}[ht]
+\begin{table}[!htbp]
  \caption{Mean prequential metrics over the test years 2004--2018 (American data). Best value per horizon in bold. Rec@5\% is the recall of failed firms when 5\% of healthy firms are flagged}
  \label{tab:us}
  \centering
@@ -434,7 +438,7 @@ S3 had the best mean rank for ROC-AUC (1.67, against 2.14 for S1 and 2.26 for S2
  \end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
  \centering
  \includegraphics[width=\textwidth]{fig_auc_by_year.pdf}
  \caption{ROC-AUC of each strategy in each test year. The dotted line marks the only year (2013) in which ADWIN signalled drift; the online baseline O1 is omitted for readability}\label{fig:aucyear}
@@ -449,7 +453,7 @@ Against the two retraining strategies the advantage of S3 was statistically sign
 In ROC-AUC, S3 beat S1 in 29 of 45 blocks ($p_{\mathrm{Holm}}=0.036$, $\hat{A}_{12}=0.52$) and S2 in 31 blocks ($p_{\mathrm{Holm}}=0.002$, $\hat{A}_{12}=0.54$).
 In PR-AUC, S3 beat S1 in 35 blocks ($p_{\mathrm{Holm}}<0.001$, $\hat{A}_{12}=0.57$) but did not differ from S2 ($p_{\mathrm{Holm}}=0.341$).
 
-\begin{table}[ht]
+\begin{table}[!htbp]
  \caption{S3 XAES compared with each other strategy over 45 year-horizon blocks: Holm-corrected Wilcoxon $p$-values and Vargha--Delaney $\hat{A}_{12}$ (probability that S3 is better; 0.5 = no difference)}
  \label{tab:stats}
  \centering
@@ -481,7 +485,7 @@ The shorter half-life was therefore used in 2 of the 15 yearly updates of each h
 Faster or slower forgetting changed the mean ROC-AUC by less than 0.003, and none of the differences was significant.
 Since S1 is the same learner with equal weights (an infinite half-life), the comparison of S3 with S1 in RQ1 isolates the effect of time-decay weighting, and the ablation shows that this effect does not depend on the detector.
 
-\begin{table}[ht]
+\begin{table}[!htbp]
  \caption{Ablation and sensitivity of the S3 update rule (American data; means over 45 blocks). Half-lives in years: without drift / after drift. $p$: Wilcoxon test of ROC-AUC against the proposed setting}
  \label{tab:ablation}
  \centering
@@ -504,7 +508,7 @@ Slower forgetting: 8 / 2 & 0.8319 & 0.1460 & 0.01709 & 0.00846 & 0.401 \\
 \Cref{fig:shapglobal} shows the global importance of the features for the last model ($h=1$, test year 2018).
 Retained earnings to total assets, one of the ratios of Altman's original model~\cite{Altman1968}, and long-term debt to total assets were by far the strongest drivers (mean $|$SHAP$|$ 0.68 and 0.62 on the log-odds scale), followed by EBIT and net income to total assets (0.29 and 0.27).
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
  \centering
  \includegraphics[width=0.6\textwidth]{fig_shap_global.pdf}
  \caption{Ten most important features of the S3 model for $h=1$ in test year 2018 (mean absolute TreeSHAP value)}\label{fig:shapglobal}
@@ -518,7 +522,7 @@ Long-term debt to total assets joined it from 2008--2009 onwards, but in 2006 it
 The attribution shift was not related to the change in accuracy between the same years (Spearman $\rho=0.02$, $p=0.91$, $n=42$).
 A large change in the explanation therefore does not mean that the model has become worse, and a stable explanation does not mean that it has stayed equally good.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
  \centering
  \includegraphics[width=\textwidth]{fig_shap_stability.pdf}
  \caption{Left: Kendall's $\tau$ between the SHAP importance rankings of consecutive yearly models. Right: yearly rank of the five features that were most important in 2018 ($h=1$)}\label{fig:shapstab}
@@ -536,9 +540,9 @@ Only 10.5\% of the firms selected for plans actually failed within a year, which
 We also computed the size of each change relative to the interquartile range of the feature.
 This measure was extremely skewed (median 0.001, mean 164), because some ratios have very narrow interquartile ranges, so we do not use it as evidence.
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
  \centering
- \includegraphics[width=0.55\textwidth]{fig_recourse.pdf}
+ \includegraphics[width=0.62\textwidth]{fig_recourse.pdf}
  \caption{Share of counterfactual plans issued in a given year that remain valid under the model of the following year ($h=1$)}\label{fig:recourse}
 \end{figure}
 
@@ -552,7 +556,7 @@ Accuracy did not fall steadily with the horizon: it was lowest for the four-year
 Across files, ROC-AUC ranged from 0.811 (trained on the one-year file, tested on the four-year file) to 0.974 (trained on the two-year file, tested on the one-year file).
 The ratio of operating profit to financial expenses (X27) was the most important feature in all five files, but the rest of the ranking changed with the horizon: Kendall's $\tau$ between files ranged from 0.36 (five-year against four-year) to 0.73 (three-year against two-year).
 
-\begin{table}[ht]
+\begin{table}[!htbp]
  \caption{Polish data, stratified 10-fold cross-validation (means; standard deviation of ROC-AUC in brackets). File $i$\,year.arff contains firms whose status was observed $6-i$ years later}
  \label{tab:polish}
  \centering
@@ -571,7 +575,7 @@ The ratio of operating profit to financial expenses (X27) was the most important
  \end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
  \centering
  \includegraphics[width=\textwidth]{fig_polish.pdf}
  \caption{Polish data. Left: ROC-AUC (mean and standard deviation over 10 folds) by forecast horizon. Right: ROC-AUC when the core is trained on one horizon and tested on another}\label{fig:polish}
