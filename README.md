@@ -1,5 +1,8 @@
 # XAES — Explainable Adaptive AI for Enterprise Economic Sustainability
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24867679.svg)](https://doi.org/10.5281/zenodo.24867679)
+
+
 Replication package for the article
 
 > G. Ch. Elebesova and A. A. Dzhekshenova, *Development of an Explainable Adaptive Artificial
@@ -68,3 +71,7 @@ Code: MIT licence (see `LICENSE`).
 
 Parts of the code were written with the help of an AI assistant (Claude, Anthropic) and were
 reviewed by the authors; all modules are covered by the tests in `tests/`.
+
+## Archived version
+
+The version used in the article is archived on Zenodo: https://doi.org/10.5281/zenodo.24867679

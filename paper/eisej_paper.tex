@@ -39,12 +39,13 @@
 
 %% Packages added for this paper (needed for the tables only)
 \usepackage{multirow}
+\renewcommand{\arraystretch}{1.15}
 
 \begin{document}
 
 \title{Development of an Explainable Adaptive Artificial Intelligence Model for Assessing, Forecasting, and Managing Enterprise Economic Sustainability in the Context of Digital Transformation}
 
-\shortauthorshead{Elebesova and Dzhekshenova}
+\shortauthorshead{Elebesova et al.}
 
 % Volume/issue/year of the current open volume (Volume 21/2027, article IDs e-inf2701xx).
 % The final article number (xx in the DOI) and the review dates are assigned by the editorial office.
@@ -73,11 +74,35 @@
 {0009-0003-6594-5064}
 {} %  if star present means corresponding author
 
+\EIauthorIII
+{Gulay}
+{Kenenbaeva}
+{Kyrgyz Economic University named after M. Ryskulbekov, Kyrgyzstan}
+{} % e-mail to be added
+{0009-0008-2418-4904}
+{}
+
+\EIauthorIV
+{Venera}
+{Zhamalova}
+{Kyrgyz Economic University named after M. Ryskulbekov, Kyrgyzstan}
+{} % e-mail to be added
+{0000-0001-5602-3410}
+{}
+
+\EIauthorV
+{Cholpon}
+{Askarova}
+{Kyrgyz Economic University named after M. Ryskulbekov, Kyrgyzstan}
+{} % e-mail to be added
+{0009-0005-7112-0274}
+{}
+
 \keywordset{financial distress prediction, concept drift, explainable AI, counterfactual explanations, economic sustainability, digital transformation}
 
 % Shared data and code, shown in the Article info box (see Appendix B of template_tutorial.dist.pdf).
-\DataCode{Replication package (v1.0.0)}{https://github.com/guli02/e-informatica/releases/tag/v1.0.0}
-\DataCode{Tool development}{https://github.com/guli02/e-informatica}
+\DataCode{Replication package (Zenodo)}{https://doi.org/10.5281/zenodo.24867679}
+\DataCode{Source code (GitHub)}{https://github.com/guli02/e-informatica}
 
 \begin{abstract}[en]
  \textbf{Context}:
@@ -152,7 +177,7 @@ The main contributions of the paper are:
 2)~a year-by-year evaluation over 45 year-horizon blocks which shows that time-decay retraining gives the best discrimination and calibration, far ahead of a static model but only slightly ahead of plain yearly retraining, and an ablation which shows that the drift-triggered part of the update rule adds nothing measurable;
 3)~evidence that explanations change noticeably between yearly updates without tracking changes in accuracy, and that about one counterfactual plan in five fails under the next model;
 4)~a check on the Polish data, where the predictive core reaches the accuracy level reported for that benchmark, together with a cross-horizon analysis; and
-5)~a replication package with 12 automated tests, checksums, integrity checks and the scripts that produce every number, table and figure in the paper.
+5)~a replication package with 12 automated tests, checksums, integrity checks and the scripts that produce every number, table and figure in the paper, archived on Zenodo~\cite{XAESZenodo2026}.\footnote{Source code: \url{https://github.com/guli02/e-informatica}}
 The integrity checks also revealed that the public American data break basic accounting identities, which matters for anyone who interprets models trained on them.
 
 \subsection*{How the paper is structured}
@@ -253,7 +278,7 @@ The goal stated in \Cref{sec:Introduction} is decomposed into five research ques
 We followed design science~\cite{Hevner2004,Wieringa2014}: the problem was analysed (\Cref{sec:Introduction}), an artefact was designed (XAES), and the artefact was evaluated in a computational experiment that we report following the ACM SIGSOFT Empirical Standards for engineering research and for data science~\cite{ralph2021empirical}.
 
 \paragraph{Design of XAES.}
-\Cref{fig:architecture} shows the layers of XAES.
+\Cref{fig:architecture} shows the layers of XAES.\footnote{Implementation of all layers: \url{https://github.com/guli02/e-informatica/tree/main/xaes}}
 The \emph{data layer} loads the files, checks their SHA-256 checksums and runs integrity checks.
 The \emph{feature layer} divides every item by total assets, adds the logarithm of total assets and the ratio of market value to current liabilities, winsorises each feature at its 1st and 99th percentiles, and builds the targets for $h\in\{1,2,3\}$.
 The \emph{predictive core} is an XGBoost classifier~\cite{ChenGuestrin2016} retrained every year with time-decay sample weights.
@@ -310,18 +335,18 @@ Variable X17 (total liabilities) equals X14 (total current liabilities) in every
  \label{tab:data}
  \centering
  \footnotesize
- \begin{tabularx}{\textwidth}{lXX}
-  \toprule
+ \begin{tabularx}{\textwidth}{|l|X|X|}
+  \hline
    & American companies~\cite{Lombardo2022} & Polish companies~\cite{Tomczak2016data,Zieba2016} \\
-  \midrule
-  Records & 78,682 firm-years, 1999--2018 & 43,405 firm-years in 5 files \\
-  Companies & 8,971 identifiers (609 failed) & not identified (anonymised) \\
-  Variables & 18 accounting items (X1--X18) & 64 financial ratios (X1--X64) \\
-  Positives & $h=1$: 609; $h=2$: 1,203; $h=3$: 1,768 & 271, 400, 495, 515, 410 (3.9--6.9\%) \\
-  Missing values & none & present in 23,438 records \\
-  Use in this study & RQ1--RQ4 (year by year) & RQ5 (10-fold cross-validation) \\
+  \hline
+  Records & 78,682 firm-years, 1999--2018 & 43,405 firm-years in 5 files \\ \hline
+  Companies & 8,971 identifiers (609 failed) & not identified (anonymised) \\ \hline
+  Variables & 18 accounting items (X1--X18) & 64 financial ratios (X1--X64) \\ \hline
+  Positives & $h=1$: 609; $h=2$: 1,203; $h=3$: 1,768 & 271, 400, 495, 515, 410 (3.9--6.9\%) \\ \hline
+  Missing values & none & present in 23,438 records \\ \hline
+  Use in this study & RQ1--RQ4 (year by year) & RQ5 (10-fold cross-validation) \\ \hline
   Licence & CC BY 4.0 & CC BY 4.0 \\
-  \bottomrule
+  \hline
  \end{tabularx}
 \end{table}
 
@@ -362,7 +387,7 @@ We also trained the core on each file and tested it on every other file, which g
 
 \paragraph{Engineering and reproducibility.}
 XAES is written in Python 3.13 with XGBoost, SHAP, River, scikit-learn, SciPy and pandas, with versions pinned in the replication package.
-Twelve automated tests check the metrics against known cases, the additivity of SHAP values, the nesting of horizon targets, the reaction of the drift controller to an abrupt change, the immutability of non-actionable features in counterfactual plans, the record counts of the Polish files and the integrity report of the American file.
+Twelve automated tests\footnote{\url{https://github.com/guli02/e-informatica/blob/main/tests/test_core.py}} check the metrics against known cases, the additivity of SHAP values, the nesting of horizon targets, the reaction of the drift controller to an abrupt change, the immutability of non-actionable features in counterfactual plans, the record counts of the Polish files and the integrity report of the American file.
 One test is metamorphic: ROC-AUC must not change under a monotone transformation of the scores.
 All random seeds are fixed (seed 42).
 A full run takes a few minutes on a two-core machine, and a second run reproduced the prequential results exactly.
@@ -372,7 +397,7 @@ The code was developed with the help of an AI assistant (see the declaration at 
 
 \subsection*{RQ1: Assessment and forecasting accuracy under drift}
 
-\Cref{tab:us} gives the mean metrics over the 15 test years, and \Cref{fig:aucyear} shows ROC-AUC year by year.
+\Cref{tab:us} gives the mean metrics over the 15 test years, and \Cref{fig:aucyear} shows ROC-AUC year by year.\footnote{All result files: \url{https://github.com/guli02/e-informatica/tree/main/results}}
 The Friedman test rejected equal performance for all four main metrics (ROC-AUC $\chi^2=194.8$, PR-AUC $\chi^2=194.4$, Brier $\chi^2=166.6$, ECE $\chi^2=95.5$; $p<0.001$ in every case).
 S3 had the best mean rank for ROC-AUC (1.67, against 2.14 for S1 and 2.26 for S2), for PR-AUC (1.73, against 1.88 for S2 and 2.48 for S1), for the Brier score (1.49) and for ECE (2.22).
 
@@ -381,32 +406,32 @@ S3 had the best mean rank for ROC-AUC (1.67, against 2.14 for S1 and 2.26 for S2
  \label{tab:us}
  \centering
  \footnotesize
- \begin{tabular}{llccccc}
-  \toprule
+ \begin{tabular}{|l|l|c|c|c|c|c|}
+  \hline
   $h$ & Strategy & ROC-AUC $\uparrow$ & PR-AUC $\uparrow$ & Brier $\downarrow$ & ECE $\downarrow$ & Rec@5\% $\uparrow$ \\
-  \midrule
+  \hline
   % generated by experiments/make_tables.py
-\multirow{6}{*}{1} & S3 XAES (proposed) & \textbf{0.866} & \textbf{0.155} & \textbf{0.0092} & \textbf{0.0048} & \textbf{0.486} \\
- & S1 Expanding retrain & 0.863 & 0.129 & 0.0094 & 0.0055 & 0.468 \\
- & S2 Sliding window & 0.855 & 0.152 & 0.0093 & 0.0050 & 0.439 \\
- & S0 Static & 0.760 & 0.035 & 0.0099 & 0.0082 & 0.203 \\
- & L1 Logistic ratios & 0.618 & 0.021 & 0.0099 & 0.0053 & 0.136 \\
+\multirow{6}{*}{1} & S3 XAES (proposed) & \textbf{0.866} & \textbf{0.155} & \textbf{0.0092} & \textbf{0.0048} & \textbf{0.486} \\ \cline{2-7}
+ & S1 Expanding retrain & 0.863 & 0.129 & 0.0094 & 0.0055 & 0.468 \\ \cline{2-7}
+ & S2 Sliding window & 0.855 & 0.152 & 0.0093 & 0.0050 & 0.439 \\ \cline{2-7}
+ & S0 Static & 0.760 & 0.035 & 0.0099 & 0.0082 & 0.203 \\ \cline{2-7}
+ & L1 Logistic ratios & 0.618 & 0.021 & 0.0099 & 0.0053 & 0.136 \\ \cline{2-7}
  & O1 Hoeffding adaptive tree & 0.500 & 0.010 & 0.0099 & 0.0061 & 0.000 \\
-\midrule
-\multirow{6}{*}{2} & S3 XAES (proposed) & \textbf{0.830} & \textbf{0.154} & \textbf{0.0173} & \textbf{0.0084} & \textbf{0.366} \\
- & S1 Expanding retrain & 0.829 & 0.130 & 0.0176 & 0.0092 & 0.365 \\
- & S2 Sliding window & 0.825 & 0.139 & 0.0176 & 0.0094 & 0.366 \\
- & S0 Static & 0.731 & 0.052 & 0.0185 & 0.0157 & 0.168 \\
- & L1 Logistic ratios & 0.613 & 0.037 & 0.0184 & 0.0092 & 0.144 \\
+\hline
+\multirow{6}{*}{2} & S3 XAES (proposed) & \textbf{0.830} & \textbf{0.154} & \textbf{0.0173} & \textbf{0.0084} & \textbf{0.366} \\ \cline{2-7}
+ & S1 Expanding retrain & 0.829 & 0.130 & 0.0176 & 0.0092 & 0.365 \\ \cline{2-7}
+ & S2 Sliding window & 0.825 & 0.139 & 0.0176 & 0.0094 & 0.366 \\ \cline{2-7}
+ & S0 Static & 0.731 & 0.052 & 0.0185 & 0.0157 & 0.168 \\ \cline{2-7}
+ & L1 Logistic ratios & 0.613 & 0.037 & 0.0184 & 0.0092 & 0.144 \\ \cline{2-7}
  & O1 Hoeffding adaptive tree & 0.568 & 0.022 & 0.0186 & 0.0108 & 0.036 \\
-\midrule
-\multirow{6}{*}{3} & S3 XAES (proposed) & \textbf{0.803} & 0.141 & \textbf{0.0246} & \textbf{0.0117} & \textbf{0.325} \\
- & S1 Expanding retrain & 0.799 & 0.126 & 0.0248 & 0.0128 & 0.296 \\
- & S2 Sliding window & 0.800 & \textbf{0.143} & 0.0247 & 0.0130 & 0.304 \\
- & S0 Static & 0.653 & 0.051 & 0.0260 & 0.0219 & 0.131 \\
- & L1 Logistic ratios & 0.607 & 0.047 & 0.0257 & 0.0130 & 0.131 \\
+\hline
+\multirow{6}{*}{3} & S3 XAES (proposed) & \textbf{0.803} & 0.141 & \textbf{0.0246} & \textbf{0.0117} & \textbf{0.325} \\ \cline{2-7}
+ & S1 Expanding retrain & 0.799 & 0.126 & 0.0248 & 0.0128 & 0.296 \\ \cline{2-7}
+ & S2 Sliding window & 0.800 & \textbf{0.143} & 0.0247 & 0.0130 & 0.304 \\ \cline{2-7}
+ & S0 Static & 0.653 & 0.051 & 0.0260 & 0.0219 & 0.131 \\ \cline{2-7}
+ & L1 Logistic ratios & 0.607 & 0.047 & 0.0257 & 0.0130 & 0.131 \\ \cline{2-7}
  & O1 Hoeffding adaptive tree & 0.526 & 0.029 & 0.0264 & 0.0173 & 0.030 \\
-  \bottomrule
+  \hline
  \end{tabular}
 \end{table}
 
@@ -430,19 +455,19 @@ In PR-AUC, S3 beat S1 in 35 blocks ($p_{\mathrm{Holm}}<0.001$, $\hat{A}_{12}=0.5
  \label{tab:stats}
  \centering
  \footnotesize
- \begin{tabular}{lcccccccc}
-  \toprule
-  & \multicolumn{2}{c}{ROC-AUC} & \multicolumn{2}{c}{PR-AUC} & \multicolumn{2}{c}{Brier} & \multicolumn{2}{c}{ECE} \\
-  \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+ \begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+  \hline
+  & \multicolumn{2}{c|}{ROC-AUC} & \multicolumn{2}{c|}{PR-AUC} & \multicolumn{2}{c|}{Brier} & \multicolumn{2}{c|}{ECE} \\
+  \cline{2-3}\cline{4-5}\cline{6-7}\cline{8-9}
   S3 vs & $p$ & $\hat{A}_{12}$ & $p$ & $\hat{A}_{12}$ & $p$ & $\hat{A}_{12}$ & $p$ & $\hat{A}_{12}$ \\
-  \midrule
+  \hline
   % generated by experiments/make_tables.py
-S1 Expanding retrain & 0.036 & 0.52 & $<$0.001 & 0.57 & $<$0.001 & 0.52 & $<$0.001 & 0.59 \\
-S2 Sliding window & 0.002 & 0.54 & 0.341 & 0.51 & 0.003 & 0.51 & 0.019 & 0.57 \\
-S0 Static & $<$0.001 & 0.91 & $<$0.001 & 0.96 & $<$0.001 & 0.54 & $<$0.001 & 0.81 \\
-L1 Logistic ratios & $<$0.001 & 0.99 & $<$0.001 & 0.98 & $<$0.001 & 0.54 & 0.035 & 0.61 \\
+S1 Expanding retrain & 0.036 & 0.52 & $<$0.001 & 0.57 & $<$0.001 & 0.52 & $<$0.001 & 0.59 \\ \hline
+S2 Sliding window & 0.002 & 0.54 & 0.341 & 0.51 & 0.003 & 0.51 & 0.019 & 0.57 \\ \hline
+S0 Static & $<$0.001 & 0.91 & $<$0.001 & 0.96 & $<$0.001 & 0.54 & $<$0.001 & 0.81 \\ \hline
+L1 Logistic ratios & $<$0.001 & 0.99 & $<$0.001 & 0.98 & $<$0.001 & 0.54 & 0.035 & 0.61 \\ \hline
 O1 Hoeffding adaptive tree & $<$0.001 & 1.00 & $<$0.001 & 1.00 & $<$0.001 & 0.55 & $<$0.001 & 0.68 \\
-  \bottomrule
+  \hline
  \end{tabular}
 \end{table}
 
@@ -462,16 +487,16 @@ Since S1 is the same learner with equal weights (an infinite half-life), the com
  \label{tab:ablation}
  \centering
  \footnotesize
- \begin{tabular}{lccccc}
-  \toprule
+ \begin{tabular}{|l|c|c|c|c|c|}
+  \hline
   Variant & ROC-AUC & PR-AUC & Brier & ECE & $p$ \\
-  \midrule
+  \hline
   % generated by experiments/make_tables.py
-Proposed: 4 / 1.5 (ADWIN switch on) & 0.8327 & 0.1500 & 0.01705 & 0.00831 & -- \\
-Ablation: 4 / 4 (switch off) & 0.8336 & 0.1489 & 0.01705 & 0.00840 & 0.116 \\
-Faster forgetting: 2 / 1 & 0.8299 & 0.1470 & 0.01705 & 0.00832 & 0.117 \\
+Proposed: 4 / 1.5 (ADWIN switch on) & 0.8327 & 0.1500 & 0.01705 & 0.00831 & -- \\ \hline
+Ablation: 4 / 4 (switch off) & 0.8336 & 0.1489 & 0.01705 & 0.00840 & 0.116 \\ \hline
+Faster forgetting: 2 / 1 & 0.8299 & 0.1470 & 0.01705 & 0.00832 & 0.117 \\ \hline
 Slower forgetting: 8 / 2 & 0.8319 & 0.1460 & 0.01709 & 0.00846 & 0.401 \\
-  \bottomrule
+  \hline
  \end{tabular}
 \end{table}
 
@@ -502,7 +527,7 @@ A large change in the explanation therefore does not mean that the model has bec
 
 \subsection*{RQ4: Counterfactual plans and their durability}
 
-Of the 600 plans, 598 (99.7\%) brought the score below the alert threshold.
+Of the 600 plans, 598 (99.7\%) brought the score below the alert threshold.\footnote{Every plan is listed in \url{https://github.com/guli02/e-informatica/blob/main/results/us_recourse_plans.csv}}
 The median score of the selected firms fell from 0.055 to 0.019.
 Plans were short: 544 changed one feature, 52 changed two and 4 changed three (mean 1.1).
 Retained earnings to total assets appeared in 357 plans and long-term debt to total assets in 128.
@@ -520,7 +545,7 @@ This measure was extremely skewed (median 0.001, mean 164), because some ratios 
 
 \subsection*{RQ5: Second dataset and forecast horizons}
 
-\Cref{tab:polish} and \Cref{fig:polish} give the results on the Polish data.
+\Cref{tab:polish} and \Cref{fig:polish} give the results on the Polish data.\footnote{Experiment script: \url{https://github.com/guli02/e-informatica/blob/main/experiments/run_polish_cv.py}}
 The XAES core reached a mean ROC-AUC between 0.934 and 0.958, against 0.735--0.844 for logistic regression.
 For the first three files, which Zi\k{e}ba et al. evaluated with the same 10-fold protocol and reported ROC-AUC of 0.959, 0.944 and 0.940 for their ensemble with synthetic features~\cite{Zieba2016}, our core reached 0.954, 0.934 and 0.937 without synthetic features.
 Our folds differ from theirs, so we read this as reaching the same level rather than as a ranking.
@@ -533,17 +558,17 @@ The ratio of operating profit to financial expenses (X27) was the most important
  \label{tab:polish}
  \centering
  \footnotesize
- \begin{tabular}{lcccccc}
-  \toprule
+ \begin{tabular}{|l|c|c|c|c|c|c|}
+  \hline
   File & Horizon (years) & ROC-AUC XAES core & ROC-AUC logistic & PR-AUC & Brier & ECE \\
-  \midrule
+  \hline
   % generated by experiments/make_tables.py
-1year.arff & 5 & 0.954 (0.013) & 0.785 & 0.782 & 0.0149 & 0.0089 \\
-2year.arff & 4 & 0.934 (0.020) & 0.735 & 0.697 & 0.0193 & 0.0108 \\
-3year.arff & 3 & 0.937 (0.015) & 0.747 & 0.679 & 0.0248 & 0.0115 \\
-4year.arff & 2 & 0.945 (0.015) & 0.766 & 0.741 & 0.0239 & 0.0121 \\
+1year.arff & 5 & 0.954 (0.013) & 0.785 & 0.782 & 0.0149 & 0.0089 \\ \hline
+2year.arff & 4 & 0.934 (0.020) & 0.735 & 0.697 & 0.0193 & 0.0108 \\ \hline
+3year.arff & 3 & 0.937 (0.015) & 0.747 & 0.679 & 0.0248 & 0.0115 \\ \hline
+4year.arff & 2 & 0.945 (0.015) & 0.766 & 0.741 & 0.0239 & 0.0121 \\ \hline
 5year.arff & 1 & 0.958 (0.017) & 0.844 & 0.811 & 0.0263 & 0.0137 \\
-  \bottomrule
+  \hline
  \end{tabular}
 \end{table}
 
@@ -555,7 +580,7 @@ The ratio of operating profit to financial expenses (X27) was the most important
 
 \subsection*{Data integrity}
 
-The integrity checks, which run as tests, gave an unexpected result for the American file.
+The integrity checks, which run as tests, gave an unexpected result for the American file.\footnote{Checks: \url{https://github.com/guli02/e-informatica/blob/main/xaes/data.py}; report: \url{https://github.com/guli02/e-informatica/blob/main/results/us_integrity.json}}
 Current assets did not exceed total assets in only 28.1\% of records.
 EBITDA equalled EBIT plus depreciation and amortisation in 0.02\% of records, and gross profit equalled net sales minus cost of goods sold in 0.01\%.
 Retained earnings, EBITDA and gross profit were never negative, while net income was negative in 36.2\% of records and EBIT in 51.2\%.
@@ -644,13 +669,16 @@ We also thank the authors of the American and Polish bankruptcy datasets for rel
 
 \Funding{This research received no external funding.}
 
-\Data{All data and code used in this paper are available in the replication package at https://github.com/guli02/e-informatica (release v1.0.0). The package contains the two datasets, redistributed unchanged under CC BY 4.0 with SHA-256 checksums; the XAES library; the experiment, analysis, table and figure scripts; the automated tests; and every result file from which the numbers in this paper were taken. Code is released under the MIT licence.}
+\Data{All data and code used in this paper are available in the replication package archived on Zenodo, https://doi.org/10.5281/zenodo.24867679, and developed openly at https://github.com/guli02/e-informatica. The package contains the two datasets, redistributed unchanged under CC BY 4.0 with SHA-256 checksums; the XAES library; the experiment, analysis, table and figure scripts; the automated tests; and every result file from which the numbers in this paper were taken. Code is released under the MIT licence.}
 
 \CompetingInterests{The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.}
 
 \Credits{
  Gulzat Elebesova: Conceptualization, Methodology, Software, Formal analysis, Investigation, Data curation, Visualization, Writing – original draft, Project administration.
  Aigul Dzhekshenova: Conceptualization, Methodology, Validation, Investigation, Resources, Writing – original draft, Writing – review and editing.
+ Gulay Kenenbaeva: Validation, Formal analysis, Writing – review and editing.
+ Venera Zhamalova: Supervision, Methodology, Writing – review and editing.
+ Cholpon Askarova: Investigation, Visualization, Writing – review and editing.
 }
 
 \AIDeclaration{During the preparation of this work, the authors used Claude (Anthropic), a large language model, to help write and test the analysis code, to search for and check literature, and to draft and edit the text. After using this tool, the authors reviewed and edited the code and the content as needed and take full responsibility for the content of the publication.}

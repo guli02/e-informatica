@@ -31,4 +31,5 @@ How to compile (TeX Live 2023 or newer; needs mwcls, minted + Pygments):
   lualatex -shell-escape eisej_paper.tex
 The Russian file needs the CMU fonts (fonts-cmu) and babel-russian.
 
-Replication package: https://github.com/guli02/e-informatica (release v1.0.0)
+Replication package: https://doi.org/10.5281/zenodo.24867679 (Zenodo)
+Source code: https://github.com/guli02/e-informatica

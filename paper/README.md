@@ -4,7 +4,9 @@
 Forecasting, and Managing Enterprise Economic Sustainability in the Context of Digital Transformation
 
 **Authors:** Gulzat Elebesova (corresponding, ORCID 0009-0000-3096-2989),
-Aigul Dzhekshenova (ORCID 0009-0003-6594-5064) — Kyrgyz Economic University named after M. Ryskulbekov
+Aigul Dzhekshenova (ORCID 0009-0003-6594-5064), Gulay Kenenbaeva (ORCID 0009-0008-2418-4904),
+Venera Zhamalova (ORCID 0000-0001-5602-3410), Cholpon Askarova (ORCID 0009-0005-7112-0274) —
+Kyrgyz Economic University named after M. Ryskulbekov
 
 ## Files
 
@@ -52,4 +54,5 @@ left as placeholders.
 
 ## Data and code
 
-Replication package: https://github.com/guli02/e-informatica (release v1.0.0)
+Replication package (Zenodo): https://doi.org/10.5281/zenodo.24867679  
+Source code (GitHub): https://github.com/guli02/e-informatica

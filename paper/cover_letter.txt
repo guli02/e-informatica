@@ -25,9 +25,11 @@ advice), which a single-split benchmark cannot show.
 
 The manuscript is not under consideration elsewhere. All authors have approved
 the submission. Data and code are available at
-https://github.com/guli02/e-informatica (release v1.0.0).
+Zenodo, https://doi.org/10.5281/zenodo.24867679, and on GitHub,
+https://github.com/guli02/e-informatica.
 
 Sincerely,
-Gulzat Elebesova (corresponding author)
+Gulzat Elebesova (corresponding author), on behalf of all authors:
+Gulzat Elebesova, Aigul Dzhekshenova, Gulay Kenenbaeva, Venera Zhamalova, Cholpon Askarova
 Kyrgyz Economic University named after M. Ryskulbekov
 gulzat.elebesova.kk@gmail.com, ORCID 0009-0000-3096-2989
