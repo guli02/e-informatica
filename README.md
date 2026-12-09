@@ -1,6 +1,6 @@
 # XAES — Explainable Adaptive AI for Enterprise Economic Sustainability
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24867679.svg)](https://doi.org/10.5281/zenodo.24867679)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25004533.svg)](https://doi.org/10.5281/zenodo.25004533)
 
 
 Replication package for the article
@@ -80,5 +80,5 @@ reviewed by the authors; all modules are covered by the tests in `tests/`.
 
 ## Archived version
 
-Version 1.0.0 is archived on Zenodo: https://doi.org/10.5281/zenodo.24867679.
-Version 1.1.0 adds Experiment 3 (update gate and margin-aware recourse) used in the revised article.
+Version 1.1.0, used in the article (update gate, margin-aware recourse, Experiment 3), is archived on
+Zenodo: https://doi.org/10.5281/zenodo.25004533. The earlier version 1.0.0 is https://doi.org/10.5281/zenodo.24867679.
