@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "XAES: Explainable Adaptive AI for Enterprise Economic Sustainability"
-version: 1.0.0
-date-released: 2026-12-05
+version: 1.1.0
+date-released: 2026-12-09
 license: MIT
 doi: 10.5281/zenodo.24867679
 repository-code: "https://github.com/guli02/e-informatica"

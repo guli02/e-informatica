@@ -5,9 +5,11 @@
 
 Replication package for the article
 
-> G. Ch. Elebesova and A. A. Dzhekshenova, *Development of an Explainable Adaptive Artificial
-> Intelligence Model for Assessing, Forecasting, and Managing Enterprise Economic Sustainability
-> in the Context of Digital Transformation*, submitted to the e-Informatica Software Engineering Journal.
+> G. Elebesova, A. Dzhekshenova, G. Kenenbaeva, V. Zhamalova and C. Askarova, *Development of an
+> Explainable Adaptive Artificial Intelligence Model for Assessing, Forecasting, and Managing
+> Enterprise Economic Sustainability in the Context of Digital Transformation: Regression Testing
+> and Robust Recourse for Evolving ML Components*, submitted to the e-Informatica Software
+> Engineering Journal.
 
 XAES is an open-source decision-support component that (i) scores the probability that an
 enterprise falls into financial distress within h = 1, 2 or 3 years, (ii) adapts to concept
@@ -22,16 +24,19 @@ xaes/                    library code
   data.py                loaders, SHA-256 checks, integrity tests, multi-horizon targets
   models.py              XGBoost core, logistic baseline, time-decay weights, ADWIN controller
   explain.py             TreeSHAP, Kendall-tau rank stability, attribution shift
-  recourse.py            SHAP-guided constrained counterfactual search, temporal robustness
+  recourse.py            SHAP-guided counterfactual search with safety margin, effort, repair
+  updatetest.py          update gate: explanation-regression, alert-churn and recourse-regression oracles
   metrics.py             ROC-AUC, PR-AUC, Brier, ECE, recall@5%FPR, Cliff's delta, A12, Holm
 experiments/
   run_us_prequential.py  Experiment 1: year-by-year prequential evaluation (American data)
   run_ablation.py        Ablation/sensitivity of the update rule (ADWIN switch, half-lives)
   run_polish_cv.py       Experiment 2: 10-fold CV and horizon shift (Polish data)
+  run_update_testing.py  Experiment 3: 42 yearly releases, update oracles, margin-aware recourse, repair
   analyse.py             Friedman, Wilcoxon + Holm, A12, recourse and SHAP summaries
+  analyse_update.py      gate statistics, McNemar for margins, threshold sensitivity
   make_tables.py         LaTeX tables of the paper, generated from results/
   make_figures.py        all figures of the paper (PDF)
-tests/                   12 unit, property and metamorphic tests (pytest)
+tests/                   15 unit, property and metamorphic tests (pytest)
 scripts/                 data download + checksums
 data/                    the two CC BY 4.0 datasets (see data/README.md)
 results/                 every number reported in the paper (CSV/JSON)
@@ -48,7 +53,9 @@ python -m pytest -q --cov=xaes tests
 python experiments/run_us_prequential.py
 python experiments/run_ablation.py
 python experiments/run_polish_cv.py
+python experiments/run_update_testing.py
 python experiments/analyse.py
+python experiments/analyse_update.py
 python experiments/make_tables.py
 python experiments/make_figures.py
 ```
@@ -74,4 +81,5 @@ reviewed by the authors; all modules are covered by the tests in `tests/`.
 
 ## Archived version
 
-The version used in the article is archived on Zenodo: https://doi.org/10.5281/zenodo.24867679
+Version 1.0.0 is archived on Zenodo: https://doi.org/10.5281/zenodo.24867679.
+Version 1.1.0 adds Experiment 3 (update gate and margin-aware recourse) used in the revised article.

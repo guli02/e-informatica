@@ -27,31 +27,35 @@ COL = {"S3_XAES": C[0], "S1_expanding": C[1], "S2_sliding": C[2], "S0_static": C
 
 
 def architecture():
-    fig, ax = plt.subplots(figsize=(7.2, 3.0))
-    ax.set_xlim(0, 100); ax.set_ylim(0, 42); ax.axis("off")
+    fig, ax = plt.subplots(figsize=(7.2, 3.1))
+    ax.set_xlim(0, 100); ax.set_ylim(0, 44); ax.axis("off")
     boxes = [
-        (1, 24, 15, 12, "Data layer\ningestion,\nchecksums,\nintegrity tests"),
-        (20, 24, 15, 12, "Feature layer\nscale-free ratios,\nwinsorising,\nhorizon targets"),
-        (39, 24, 17, 12, "Predictive core\nXGBoost, time-decay\nweights, horizons\nh = 1, 2, 3"),
-        (60, 24, 17, 12, "Drift controller\nADWIN on per-firm\nBrier losses →\nforgetting rate"),
-        (81, 24, 18, 12, "Monitoring\nmetrics, calibration,\nlogs, model\nversions"),
-        (39, 3, 17, 12, "Explanation layer\nTreeSHAP, rank\nstability (Kendall τ),\nattribution shift"),
-        (60, 3, 17, 12, "Prescriptive layer\nSHAP-guided\ncounterfactual plans,\ntemporal robustness"),
-        (81, 3, 18, 12, "Decision support\nrisk band, drivers,\nmanagement plan\nfor the analyst"),
+        (1, 25, 15, 12, "Data layer\ningestion,\nchecksums,\nintegrity tests", False),
+        (20, 25, 15, 12, "Feature layer\nscale-free ratios,\nwinsorising,\nhorizon targets", False),
+        (39, 25, 17, 12, "Predictive core\nXGBoost, time-decay\nweights, horizons\nh = 1, 2, 3", False),
+        (60, 25, 17, 12, "Drift controller\nADWIN on per-firm\nBrier losses \u2192\nforgetting rate", False),
+        (81, 25, 18, 12, "Monitoring\nmetrics, calibration,\nlogs, model\nversions", False),
+        (20, 3, 15, 12, "Explanation layer\nTreeSHAP global\nand local\nattributions", False),
+        (39, 3, 17, 12, "Prescriptive layer\nmargin-aware\ncounterfactual plans\nand plan repair", True),
+        (60, 3, 17, 12, "Update gate\nexplanation, churn and\nrecourse oracles on\nold vs new model", True),
+        (81, 3, 18, 12, "Decision support\nrisk score, drivers,\nmanagement plan\nfor the analyst", False),
     ]
-    for x, y, w, h, t in boxes:
+    for x, y, w, h, t, new in boxes:
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4,rounding_size=1.2",
-                                    fc="#f3f7fd", ec=C[0], lw=1.0))
+                                    fc="#fff4ec" if new else "#f3f7fd", ec=C[1] if new else C[0],
+                                    lw=1.3 if new else 1.0))
         ax.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=7, color=TXT)
-    arrows = [((16.4, 30), (19.6, 30)), ((35.4, 30), (38.6, 30)), ((56.4, 30), (59.6, 30)),
-              ((77.4, 30), (80.6, 30)), ((47.5, 23.6), (47.5, 15.4)), ((56.4, 9), (59.6, 9)),
-              ((77.4, 9), (80.6, 9))]
+    arrows = [((16.4, 31), (19.6, 31)), ((35.4, 31), (38.6, 31)), ((56.4, 31), (59.6, 31)),
+              ((77.4, 31), (80.6, 31)), ((44, 24.6), (30, 15.4)), ((47.5, 24.6), (47.5, 15.4)),
+              ((35.4, 9), (38.6, 9)), ((56.4, 9), (59.6, 9)), ((77.4, 9), (80.6, 9)),
+              ((68.5, 15.4), (88, 24.6))]
     for a, b in arrows:
         ax.annotate("", xy=b, xytext=a, arrowprops=dict(arrowstyle="-|>", color=TXT2, lw=1))
-    # feedback loop: drift controller back to predictive core
-    ax.annotate("", xy=(52, 36.6), xytext=(66, 36.6),
+    ax.annotate("", xy=(52, 37.6), xytext=(66, 37.6),
                 arrowprops=dict(arrowstyle="-|>", color=C[1], lw=1.1, connectionstyle="arc3,rad=0.35"))
-    ax.text(59, 41, "half-life update on drift", ha="center", fontsize=7, color=TXT2)
+    ax.text(59, 42.3, "half-life update on drift", ha="center", fontsize=7, color=TXT2)
+    ax.text(50, -1.6, "Orange boxes: methods contributed and evaluated in this paper", ha="center",
+            fontsize=7, color=TXT2)
     fig.savefig(F / "fig_architecture.pdf", bbox_inches="tight"); plt.close(fig)
 
 
@@ -149,6 +153,55 @@ def recourse():
     fig.tight_layout(); fig.savefig(F / "fig_recourse.pdf", bbox_inches="tight"); plt.close(fig)
 
 
+def update_oracles():
+    o = pd.read_csv(R / "us_update_oracles.csv")
+    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.5))
+    specs = [("kendall", "Explanation stability\n(Kendall \u03c4, old vs new)", 0.6, "below"),
+             ("churn", "Alert churn\n(Jaccard distance)", 0.5, "above"),
+             ("recourse_loss", "Recourse loss\n(share of open plans)", 0.1, "above")]
+    for ax, (k, lab, thr, side) in zip(axes, specs):
+        d = o.dropna(subset=[k])
+        for h, mk in zip((1, 2, 3), ("o", "s", "^")):
+            q = d[d.h == h]
+            ax.scatter(q.auc_gain, q[k], s=16, marker=mk, color=C[h - 1], label=f"h = {h}", alpha=0.85)
+        ax.axhline(thr, color=C[7], lw=0.9, ls="--")
+        ax.axvline(0, color=TXT2, lw=0.8)
+        ax.set_xlabel("ROC-AUC gain of the update"); ax.set_ylabel(lab)
+    axes[2].set_title("h = 1 only", fontsize=7, color=TXT2)
+    hd, lb = axes[0].get_legend_handles_labels()
+    fig.legend(hd, lb, fontsize=7, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.06))
+    fig.tight_layout()
+    fig.savefig(F / "fig_update_oracles.pdf", bbox_inches="tight"); plt.close(fig)
+
+
+def margin():
+    q = pd.read_csv(R / "us_margin_plans.csv")
+    q = q[q.durable.notna()].copy(); q["durable"] = q.durable.astype(float)
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.6))
+    yearly = q.groupby(["year", "margin"]).durable.mean().unstack()
+    for mg, c in zip((0.0, 0.25, 0.5), (C[3], C[0], C[2])):
+        axes[0].plot(yearly.index, yearly[mg], marker="o", ms=3, color=c, label=f"margin {mg:g}")
+    axes[0].set_ylim(0.5, 1.02); axes[0].set_xlabel("Year the plan was issued")
+    axes[0].set_xticks([2004, 2007, 2010, 2013, 2016])
+    axes[0].set_ylabel("Plans valid under\nthe next model"); axes[0].legend(fontsize=7, loc="lower right")
+    g = q.groupby("margin").agg(durable=("durable", "mean"), effort=("effort", "mean"))
+    x = np.arange(len(g)); w = 0.38
+    axes[1].bar(x - w / 2, g.durable, w, color=C[0], label="durability (left axis)")
+    axes[1].set_ylim(0.7, 0.92); axes[1].set_ylabel("Durability")
+    axes[1].set_xticks(x); axes[1].set_xticklabels([f"{m:g}" for m in g.index]); axes[1].set_xlabel("Safety margin m")
+    ax2 = axes[1].twinx(); ax2.bar(x + w / 2, g.effort, w, color=C[1], label="effort (right axis)")
+    ax2.set_ylabel("Mean effort"); ax2.set_ylim(0, 0.9); ax2.grid(False)
+    ax2.spines["right"].set_visible(True)
+    h1, l1 = axes[1].get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
+    axes[1].legend(h1 + h2, l1 + l2, fontsize=7, loc="upper left")
+    for i, (d, e) in enumerate(zip(g.durable, g.effort)):
+        axes[1].text(i - w / 2, d + 0.003, f"{d:.3f}", ha="center", fontsize=6.5, color=TXT)
+        ax2.text(i + w / 2, e + 0.01, f"{e:.2f}", ha="center", fontsize=6.5, color=TXT)
+    fig.tight_layout()
+    fig.savefig(F / "fig_margin.pdf", bbox_inches="tight"); plt.close(fig)
+
+
 if __name__ == "__main__":
     architecture(); auc_by_year(); shap_stability(); shap_bar(); polish(); recourse()
+    update_oracles(); margin()
     print("figures written to", F)

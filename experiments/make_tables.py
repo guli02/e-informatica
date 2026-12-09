@@ -65,3 +65,23 @@ for v in order:
     p = "--" if pd.isna(r.p_auc_vs_default) else f"{r.p_auc_vs_default:.3f}"
     rows.append(f"{label[v]} & {r.auc:.4f} & {r.prauc:.4f} & {r.brier:.5f} & {r.ece:.5f} & {p}" + r" \\")
 (T / "tab_ablation.tex").write_text("\n".join(rows) + "\n")
+
+# margin-aware recourse (Experiment 3)
+import json as _json
+us = _json.load(open(R / "us_update_summary.json"))
+rows = []
+for mg, v in us["margins"].items():
+    mc = v.get("mcnemar_vs_0")
+    mc_txt = "--" if mc is None else (f"+{mc['gained']} / $-${mc['lost']}, " +
+                                      ("$p<0.001$" if mc["p"] < 0.001 else f"$p={mc['p']:.3f}$"))
+    rows.append(f"{float(mg):g} & {100*v['valid']:.1f} & {100*v['durable']:.1f} ({v['durable_n']}) & {mc_txt} & "
+                f"{v['effort_mean']:.2f} & {v['effort_median']:.2f} & {v['sparsity']:.2f}" + r" \\")
+(T / "tab_margin.tex").write_text("\n".join(rows) + "\n")
+
+# update gate sensitivity
+gs = pd.read_csv(R / "us_gate_sensitivity.csv")
+rows = []
+for kmin, g in gs.groupby("min_kendall"):
+    cells = " & ".join(f"{int(r.acc_pass_but_fail)}" for r in g.sort_values("max_churn").itertuples())
+    rows.append(f"{kmin:.1f} & {cells}" + r" \\")
+(T / "tab_gate.tex").write_text("\n".join(rows) + "\n")

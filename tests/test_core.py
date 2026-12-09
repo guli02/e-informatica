@@ -120,3 +120,37 @@ def test_us_integrity_and_features():
     assert rep["n_records"] == 78682 and rep["missing_cells"] == 0
     X = D.us_features(D.add_horizon_targets(raw))
     assert X.shape == (78682, 19) and not X.isna().any().any()
+
+
+# ---------------- update regression testing and margin-aware recourse
+from xaes import updatetest as U  # noqa: E402
+
+
+def test_alert_churn_bounds():
+    p = rng.uniform(size=500)
+    assert U.alert_churn(p, 0.9, p, 0.9) == 0.0
+    assert U.alert_churn(p, 0.9, 1 - p, 0.9) == 1.0
+
+
+def test_identical_models_have_no_explanation_regression():
+    X, y = toy()
+    m = MD.make_xgb().fit(X, y)
+    r = U.explanation_regression(m, m, X)
+    assert np.isclose(r["kendall"], 1.0) and np.isclose(r["shift"], 0.0) and not r["top_changed"]
+
+
+def test_margin_reaches_lower_target_and_costs_more_effort():
+    X, y = toy()
+    m = MD.make_xgb().fit(X, y)
+    p = m.predict_proba(X)[:, 1]
+    tau = float(np.quantile(p, 0.9))
+    sv = E.shap_values(m, X)
+    med = X[y == 0].median()
+    iqr = X.quantile(0.75) - X.quantile(0.25)
+    j = int(np.argmax(p))
+    x = X.iloc[j]
+    p0 = R.counterfactual(m, x, sv.loc[x.name], med, ["a", "b"], iqr, tau, margin=0.0)
+    p5 = R.counterfactual(m, x, sv.loc[x.name], med, ["a", "b"], iqr, tau, margin=0.5)
+    assert p5.p_after <= p0.p_after + 1e-12
+    assert R.effort(p5, x, med) >= R.effort(p0, x, med) - 1e-12
+    assert 0.0 <= R.effort(p0, x, med) <= 2.0

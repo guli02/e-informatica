@@ -29,11 +29,19 @@ class Plan:
 
 def counterfactual(model, x: pd.Series, shap_row: pd.Series, healthy_median: pd.Series,
                    actionable: list[str], scale: pd.Series, tau: float,
-                   max_features: int = 3, n_steps: int = 10) -> Plan:
+                   max_features: int = 3, n_steps: int = 10, margin: float = 0.0) -> Plan:
+    """Search a plan whose predicted risk falls below ``tau * (1 - margin)``.
+
+    ``margin = 0`` reproduces the plain search.  A positive margin asks for a
+    safety buffer below the alert threshold, so that the plan is more likely to
+    survive the next model update (margin-aware recourse).  Validity is always
+    judged against the alert threshold ``tau`` itself.
+    """
+    target_p = tau * (1.0 - margin)
     x0 = x.copy()
     p0 = float(model.predict_proba(x0.to_frame().T)[0, 1])
-    if p0 < tau:
-        return Plan(True, p0, p0, {})
+    if p0 < target_p:
+        return Plan(p0 < tau, p0, p0, {})
     # features that push risk up, most harmful first
     cand = [f for f in shap_row.sort_values(ascending=False).index
             if f in actionable and shap_row[f] > 0][:max_features]
@@ -48,8 +56,8 @@ def counterfactual(model, x: pd.Series, shap_row: pd.Series, healthy_median: pd.
             if pt < p:
                 xc, p = trial, pt
                 changes[f] = (float(x0[f]), float(trial[f]))
-            if p < tau:
-                return Plan(True, p0, p, changes)
+            if p < target_p:
+                return Plan(p < tau, p0, p, changes)
     return Plan(p < tau, p0, p, changes)
 
 
@@ -66,3 +74,25 @@ def still_valid(model, x: pd.Series, plan: Plan, tau: float) -> bool:
     for f, (_, new) in plan.changes.items():
         xc[f] = new
     return float(model.predict_proba(xc.to_frame().T)[0, 1]) < tau
+
+
+def effort(plan: Plan, x: pd.Series, healthy_median: pd.Series) -> float:
+    """Share of the distance to the healthy median travelled, summed over changed features.
+
+    0 = no change; 1 = one feature moved all the way to the healthy median; at
+    most ``max_features``.  Unlike ``proximity`` it does not depend on the
+    spread of the feature, so it is comparable across features and years.
+    """
+    tot = 0.0
+    for f, (old, new) in plan.changes.items():
+        d = abs(healthy_median[f] - x[f])
+        tot += abs(new - old) / d if d > 1e-12 else 0.0
+    return float(tot)
+
+
+def apply(x: pd.Series, plan: Plan) -> pd.Series:
+    """The firm's feature vector after the plan has been carried out."""
+    xc = x.copy()
+    for f, (_, new) in plan.changes.items():
+        xc[f] = new
+    return xc
