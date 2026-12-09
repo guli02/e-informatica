@@ -5,7 +5,7 @@
 
 Replication package for the article
 
-> G. Elebesova, A. Dzhekshenova, G. Kenenbaeva, V. Zhamalova and C. Askarova, *Development of an
+> G. Elebesova, A. Dzhekshenova, G. Kenenbaeva, V. Zhamalova, C. Askarova and N. Usupova, *Development of an
 > Explainable Adaptive Artificial Intelligence Model for Assessing, Forecasting, and Managing
 > Enterprise Economic Sustainability in the Context of Digital Transformation: Regression Testing
 > and Robust Recourse for Evolving ML Components*, submitted to the e-Informatica Software
