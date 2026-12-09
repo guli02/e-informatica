@@ -42,7 +42,6 @@ data/                    the two CC BY 4.0 datasets (see data/README.md)
 results/                 every number reported in the paper (CSV/JSON)
 figures/                 every figure in the paper
 tables/                  every table in the paper (LaTeX rows)
-paper/                   LaTeX sources and PDFs of the article (English + Russian translation)
 ```
 
 ## Reproduce everything (a few minutes on a 2-core machine)
