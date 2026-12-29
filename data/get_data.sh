@@ -2,7 +2,7 @@
 # Download the two public datasets and verify their SHA-256 checksums.
 # Both datasets are distributed under CC BY 4.0; please cite them (see README).
 set -euo pipefail
-cd "$(dirname "$0")/../data"
+cd "$(dirname "$0")"
 
 # 1) American bankruptcy dataset (Lombardo et al., 2022), pinned commit
 US_COMMIT=8bcd8db3b432b1fa6d65e26753b5c9fc6567438d
@@ -16,4 +16,4 @@ if [ ! -f polish/1year.arff ]; then
   unzip -o -j polish.zip "*.arff" -d polish && rm polish.zip
 fi
 
-sha256sum -c ../scripts/checksums.sha256
+sha256sum -c checksums.sha256

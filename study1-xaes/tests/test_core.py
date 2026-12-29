@@ -103,7 +103,7 @@ def test_counterfactual_lowers_risk_and_respects_immutables():
 
 
 # ---------------- data files (skipped when the data are not downloaded)
-ROOT = Path(__file__).resolve().parents[1] / "data"
+ROOT = Path(__file__).resolve().parents[2] / "data"
 
 
 @pytest.mark.skipif(not (ROOT / "polish" / "1year.arff").exists(), reason="Polish data not downloaded")

@@ -1,10 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "XAES: Explainable Adaptive AI for Enterprise Economic Sustainability"
-version: 1.1.0
-date-released: 2026-12-09
+title: "FSA-MT: Domain-informed metamorphic testing of hybrid econometric and machine-learning financial assessment software"
+version: 2.0.0
+date-released: 2026-12-30
 license: MIT
-doi: 10.5281/zenodo.25004533
 repository-code: "https://github.com/guli02/e-informatica"
 authors:
   - family-names: Elebesova
@@ -14,3 +13,20 @@ authors:
   - family-names: Dzhekshenova
     given-names: Aigul Asanovna
     orcid: "https://orcid.org/0009-0003-6594-5064"
+    affiliation: "Kyrgyz Economic University named after M. Ryskulbekov"
+  - family-names: Kenenbaeva
+    given-names: Gulay Mekishovna
+    orcid: "https://orcid.org/0009-0008-2418-4904"
+    affiliation: "Kyrgyz National University named after J. Balasagyn"
+  - family-names: Zhamalova
+    given-names: Venera Zhumashbekovna
+    orcid: "https://orcid.org/0000-0001-5602-3410"
+    affiliation: "International University of Innovation Technologies"
+  - family-names: Askarova
+    given-names: Cholpon Talantovna
+    orcid: "https://orcid.org/0009-0005-7112-0274"
+    affiliation: "I. K. Akhunbaev Kyrgyz State Medical Academy"
+  - family-names: Usupova
+    given-names: Nazgul
+    orcid: "https://orcid.org/0009-0007-4105-9542"
+    affiliation: "Institute of Mathematics and Informatics, Kyrgyz National University named after J. Balasagyn"

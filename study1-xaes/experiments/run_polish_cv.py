@@ -67,7 +67,7 @@ def main(folder: str, out: str = "results") -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default="data/polish")
+    ap.add_argument("--data", default="../data/polish")
     ap.add_argument("--out", default="results")
     a = ap.parse_args()
     main(a.data, a.out)

@@ -2,4 +2,4 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .coverage
-results/*log.txt
+study1-xaes/results/*log.txt

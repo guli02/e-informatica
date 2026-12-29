@@ -23,7 +23,7 @@ VARIANTS = {"default (4, 1.5)": (4.0, 1.5), "no ADWIN switch (4, 4)": (4.0, 4.0)
             "fast (2, 1)": (2.0, 1.0), "slow (8, 2)": (8.0, 2.0)}
 
 
-def main(path="data/american_bankruptcy_dataset.csv", out="results"):
+def main(path="../data/american_bankruptcy_dataset.csv", out="results"):
     df = D.add_horizon_targets(D.load_us(path))
     X, yr = D.us_features(df), df["fyear"].values
     rows = []

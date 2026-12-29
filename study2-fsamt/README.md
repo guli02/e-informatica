@@ -48,8 +48,8 @@ tests/test_fsa.py         automated tests (pytest)
 
 ## Reproduce
 
-Python 3.13, packages in `requirements.txt`. The Polish data (CC BY 4.0) are in `../data/polish`
-of this repository, with SHA-256 checksums in `../data/README.md`.
+Python 3.13, packages in `requirements.txt`. Run all commands from this folder (`study2-fsamt/`).
+The Polish data (CC BY 4.0) are in `../data/polish`, with SHA-256 checksums in `../data/checksums.sha256`.
 
 ```
 pip install -r requirements.txt
