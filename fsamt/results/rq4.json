@@ -1,0 +1,97 @@
+{
+ "data": {
+  "reports": 1172,
+  "issuers": 128,
+  "annual": 197,
+  "years": [
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "identities": {
+   "TA = CA + NCA + LTR + STR": {
+    "checked": 972,
+    "violated": 103
+   },
+   "TL = CL + LTL": {
+    "checked": 1031,
+    "violated": 28
+   },
+   "TA = TL + EQ": {
+    "checked": 1025,
+    "violated": 272
+   }
+  },
+  "cells": {
+   "nonempty": 14850,
+   "unparsed": 514,
+   "styles": {
+    "space thousands": 2431,
+    "plain, comma decimal": 5412,
+    "plain integer": 5025,
+    "dot decimal": 1135,
+    "other": 847
+   },
+   "irregular_grouping": 15,
+   "unparsed_examples": [
+    " -",
+    " 1,828,678   ",
+    " 1,921,603   ",
+    " 1,929,551   ",
+    " 1,930,063   ",
+    " 10,214,380   ",
+    " 10,641,330",
+    " 14,274,351   ",
+    " 14,885,875   ",
+    " 15,522,491",
+    " 2,007,658",
+    " 2,031,985"
+   ],
+   "irregular_examples": [
+    "-1 268926",
+    "1 284 8301",
+    "14 627690",
+    "14 878343",
+    "14 958984",
+    "17 381440",
+    "17 632093",
+    "17 712734"
+   ]
+  },
+  "unit_jumps": {
+   "pairs": 1028,
+   "jumps": 18,
+   "issuers": 10
+  },
+  "annual_without_usable_assets": 3
+ },
+ "design": {
+  "unconstrained_logit_coef": {
+   "X1": -0.361,
+   "X2": -0.217,
+   "X3": -0.204,
+   "X4": 0.067,
+   "X7": 0.013,
+   "X10": -0.392,
+   "X18": -0.005
+  },
+  "auc_holdout_unconstrained": 0.7070236287834972,
+  "auc_holdout_constrained": 0.7049490914786968,
+  "leverage_violations_unconstrained_KG": {
+   "firms": 154,
+   "violations": 2
+  },
+  "leverage_violations_unconstrained_PL": {
+   "firms": 200,
+   "violations": 0
+  },
+  "tied_groups_KG": 2,
+  "tied_firms_KG": 4,
+  "tied_groups_PL": 0,
+  "no_asset_data_firms": 3,
+  "no_asset_data_ratings": [
+   "A"
+  ]
+ }
+}

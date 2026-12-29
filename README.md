@@ -1,3 +1,13 @@
+# Replication packages of the Elebesova et al. studies
+
+* **`fsamt/`: Domain-informed metamorphic testing of hybrid econometric and machine-learning
+  financial assessment software (mutation analysis on Kyrgyz Stock Exchange disclosure data).**
+  See [`fsamt/README.md`](fsamt/README.md).
+* Root folders (`xaes/`, `experiments/`, ...): the earlier XAES study, archived on Zenodo
+  (https://doi.org/10.5281/zenodo.25004533). The Polish data in `data/polish` are used by both.
+
+---
+
 # XAES — Explainable Adaptive AI for Enterprise Economic Sustainability
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25004533.svg)](https://doi.org/10.5281/zenodo.25004533)

@@ -1,0 +1,152 @@
+{
+ "financial_statements:010": [
+  "1. Оборотные активы",
+  "financial_statements_4",
+  "financial_statements_5"
+ ],
+ "financial_statements:020": [
+  "2. Внеоборотные активы",
+  "financial_statements_8",
+  "financial_statements_9"
+ ],
+ "financial_statements:030": [
+  "3. Долгосрочная дебиторская задолженность",
+  "financial_statements_12",
+  "financial_statements_13"
+ ],
+ "financial_statements:040": [
+  "4. Краткосрочная дебиторская задолженность",
+  "financial_statements_16",
+  "financial_statements_17"
+ ],
+ "financial_statements:050": [
+  "Итого активы (010+020+030+040)",
+  "financial_statements_20",
+  "financial_statements_21"
+ ],
+ "financial_statements:060": [
+  "1. Краткосрочные обязательства",
+  "financial_statements_26",
+  "financial_statements_27"
+ ],
+ "financial_statements:070": [
+  "2. Долгосрочные обязательства",
+  "financial_statements_30",
+  "financial_statements_31"
+ ],
+ "financial_statements:080": [
+  "Итого обязательства (060+070)",
+  "financial_statements_34",
+  "financial_statements_35"
+ ],
+ "financial_statements:090": [
+  "Собственный капитал",
+  "financial_statements_38",
+  "financial_statements_39"
+ ],
+ "financial_statements:100": [
+  "Итого обязательства и собственный капитал (060+070+090)",
+  "financial_statements_55",
+  "financial_statements_56"
+ ],
+ "financial_statements_2:010": [
+  "Валовая прибыль",
+  "financial_statements_2_3",
+  "financial_statements_2_4"
+ ],
+ "financial_statements_2:020": [
+  "Доходы и расходы от прочей операционной деятельности (доходы - расходы)",
+  "financial_statements_2_7",
+  "financial_statements_2_8"
+ ],
+ "financial_statements_2:030": [
+  "Операционные расходы",
+  "financial_statements_2_11",
+  "financial_statements_2_12"
+ ],
+ "financial_statements_2:040": [
+  "Прибыль/убыток от операционной деятельности (010+020-030)",
+  "financial_statements_2_15",
+  "financial_statements_2_16"
+ ],
+ "financial_statements_2:050": [
+  "Доходы и расходы от неоперационной деятельности",
+  "financial_statements_2_19",
+  "financial_statements_2_20"
+ ],
+ "financial_statements_2:060": [
+  "Прибыль (убыток) до вычета налогов (040+050)",
+  "financial_statements_2_23",
+  "financial_statements_2_24"
+ ],
+ "financial_statements_2:070": [
+  "Расходы по налогу на прибыль",
+  "financial_statements_2_27",
+  "financial_statements_2_28"
+ ],
+ "financial_statements_2:080": [
+  "Прибыль (убыток) от обычной деятельности (060-070)",
+  "financial_statements_2_31",
+  "financial_statements_2_32"
+ ],
+ "financial_statements_2:090": [
+  "Чрезвычайные статьи за минусом налога на прибыль",
+  "financial_statements_2_35",
+  "financial_statements_2_36"
+ ],
+ "financial_statements_2:100": [
+  "Чистая прибыль (убыток) отчетного периода (080+090)",
+  "financial_statements_2_39",
+  "financial_statements_2_40"
+ ],
+ "financial_statement_3:010": [
+  "Сальдо на",
+  "financial_statement_3_3",
+  "financial_statement_3_4"
+ ],
+ "financial_statement_3:020": [
+  "Изменения в учетной политике и исправление существенных ошибок",
+  "financial_statement_3_7",
+  "financial_statement_3_8"
+ ],
+ "financial_statement_3:030": [
+  "Пересчитанное сальдо",
+  "financial_statement_3_11",
+  "financial_statement_3_12"
+ ],
+ "financial_statement_3:040": [
+  "Чистая прибыль или убытки, не признанные в отчете о прибылях и убытках",
+  "financial_statement_3_15",
+  "financial_statement_3_16"
+ ],
+ "financial_statement_3:050": [
+  "Чистая прибыль (убытки) за отчетный период",
+  "financial_statement_3_19",
+  "financial_statement_3_20"
+ ],
+ "financial_statement_3:060": [
+  "Дивиденды",
+  "financial_statement_3_23",
+  "financial_statement_3_24"
+ ],
+ "financial_statement_3:070": [
+  "Эмиссия акций",
+  "financial_statement_3_27",
+  "financial_statement_3_28"
+ ],
+ "financial_statement_3:080": [
+  "Ограничение прибыли к распределению",
+  "financial_statement_3_31",
+  "financial_statement_3_32"
+ ],
+ "financial_statement_3:090": [
+  "Изменение уставного капитала",
+  "financial_statement_3_35",
+  "financial_statement_3_36"
+ ],
+ "financial_statement_3:100": [
+  "Сальдо на ",
+  "financial_statement_3_39",
+  "financial_statement_3_40"
+ ]
+}

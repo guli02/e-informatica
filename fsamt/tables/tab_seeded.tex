@@ -1,0 +1,20 @@
+S01 & decimal comma read as thousands separator & -- & -- & \checkmark & -- & \checkmark & \checkmark \\
+S02 & minus sign ignored & -- & \checkmark & \checkmark & -- & -- & \checkmark \\
+S03 & start-of-period column used & -- & \checkmark & \checkmark & -- & -- & \checkmark \\
+S04 & non-breaking space not removed & -- & -- & -- & -- & \checkmark & \checkmark \\
+S05 & current ratio inverted & -- & -- & \checkmark & -- & -- & \checkmark \\
+S06 & working capital uses total liabilities & -- & -- & \checkmark & -- & -- & \checkmark \\
+S07 & net profit replaced by profit before tax & -- & -- & \checkmark & -- & -- & \checkmark \\
+S08 & total liabilities fallback ignores long-term debt & -- & -- & \checkmark & -- & \checkmark & -- \\
+S09 & gross profit taken in thousands & -- & -- & \checkmark & -- & -- & \checkmark \\
+S10 & ratios scaled by a fixed currency rate & -- & -- & -- & -- & \checkmark & \checkmark \\
+S11 & winsorisation limits refitted on each batch & -- & -- & -- & \checkmark & \checkmark & -- \\
+S12 & missing values imputed with batch medians & -- & -- & -- & \checkmark & \checkmark & -- \\
+S13 & monotone constraint of leverage flipped & -- & -- & -- & -- & \checkmark & \checkmark \\
+S14 & monotone constraints not passed to the learner & -- & -- & -- & -- & \checkmark & \checkmark \\
+S15 & sign constraints dropped in the econometric component & -- & -- & -- & -- & \checkmark & \checkmark \\
+S16 & econometric component fed unstandardised ratios & -- & -- & -- & -- & -- & \checkmark \\
+S17 & integration uses econometric probability twice & -- & -- & -- & -- & -- & \checkmark \\
+S18 & rank computed in descending order of risk & -- & -- & -- & -- & -- & -- \\
+S19 & rating thresholds applied to econometric probability & -- & -- & -- & -- & \checkmark & \checkmark \\
+S20 & ratio order differs between training and assessment & -- & -- & -- & -- & \checkmark & \checkmark \\

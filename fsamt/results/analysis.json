@@ -1,0 +1,1184 @@
+{
+ "n_mutants": 226,
+ "equivalent": 12,
+ "live": 214,
+ "crash": 41,
+ "scores": {
+  "all": {
+   "ACC_PL": {
+    "killed": 57,
+    "n": 214,
+    "score": 0.26635514018691586,
+    "ci": [
+     0.21162816233838233,
+     0.3293226936964613
+    ]
+   },
+   "ACC_KG": {
+    "killed": 99,
+    "n": 214,
+    "score": 0.46261682242990654,
+    "ci": [
+     0.39706052746904685,
+     0.5294916094965281
+    ]
+   },
+   "UNIT": {
+    "killed": 118,
+    "n": 214,
+    "score": 0.5514018691588785,
+    "ci": [
+     0.4844428832099612,
+     0.6165479284623732
+    ]
+   },
+   "GEN_KG": {
+    "killed": 76,
+    "n": 214,
+    "score": 0.35514018691588783,
+    "ci": [
+     0.2940930508323068,
+     0.42129647990929625
+    ]
+   },
+   "DOM_KG": {
+    "killed": 132,
+    "n": 214,
+    "score": 0.616822429906542,
+    "ci": [
+     0.5501690885672886,
+     0.6793554834152894
+    ]
+   },
+   "GEN_PL": {
+    "killed": 63,
+    "n": 214,
+    "score": 0.29439252336448596,
+    "ci": [
+     0.23738544628785818,
+     0.35865130702280423
+    ]
+   },
+   "DOM_PL": {
+    "killed": 102,
+    "n": 214,
+    "score": 0.4766355140186916,
+    "ci": [
+     0.4107206937462206,
+     0.5433743918572638
+    ]
+   },
+   "REG": {
+    "killed": 178,
+    "n": 214,
+    "score": 0.8317757009345794,
+    "ci": [
+     0.7759070576217344,
+     0.8759427268087876
+    ]
+   },
+   "UNIT+GEN_KG+DOM_KG": {
+    "killed": 151,
+    "n": 214,
+    "score": 0.705607476635514,
+    "ci": [
+     0.6413486929771959,
+     0.7626145537121418
+    ]
+   },
+   "UNIT+ACC_PL+ACC_KG": {
+    "killed": 134,
+    "n": 214,
+    "score": 0.6261682242990654,
+    "ci": [
+     0.5596553249794937,
+     0.6882312127616906
+    ]
+   },
+   "GEN_KG+DOM_KG": {
+    "killed": 132,
+    "n": 214,
+    "score": 0.616822429906542,
+    "ci": [
+     0.5501690885672886,
+     0.6793554834152894
+    ]
+   }
+  },
+  "generated": {
+   "ACC_PL": {
+    "killed": 57,
+    "n": 194,
+    "score": 0.29381443298969073,
+    "ci": [
+     0.23421829623335716,
+     0.3614178086101137
+    ]
+   },
+   "ACC_KG": {
+    "killed": 97,
+    "n": 194,
+    "score": 0.5,
+    "ci": [
+     0.43032655770414285,
+     0.5696734422958571
+    ]
+   },
+   "UNIT": {
+    "killed": 110,
+    "n": 194,
+    "score": 0.5670103092783505,
+    "ci": [
+     0.4966519871065054,
+     0.6347662788193666
+    ]
+   },
+   "GEN_KG": {
+    "killed": 74,
+    "n": 194,
+    "score": 0.38144329896907214,
+    "ci": [
+     0.31601974991540865,
+     0.4514710103695871
+    ]
+   },
+   "DOM_KG": {
+    "killed": 121,
+    "n": 194,
+    "score": 0.6237113402061856,
+    "ci": [
+     0.5537593120358879,
+     0.6888590250580298
+    ]
+   },
+   "GEN_PL": {
+    "killed": 62,
+    "n": 194,
+    "score": 0.31958762886597936,
+    "ci": [
+     0.2580166375962557,
+     0.3881649541417812
+    ]
+   },
+   "DOM_PL": {
+    "killed": 95,
+    "n": 194,
+    "score": 0.4896907216494845,
+    "ci": [
+     0.4202319842228027,
+     0.5595498210193709
+    ]
+   },
+   "REG": {
+    "killed": 162,
+    "n": 194,
+    "score": 0.8350515463917526,
+    "ci": [
+     0.7764216840245557,
+     0.8806696456048044
+    ]
+   },
+   "UNIT+GEN_KG+DOM_KG": {
+    "killed": 134,
+    "n": 194,
+    "score": 0.6907216494845361,
+    "ci": [
+     0.6225063281000183,
+     0.7515302749197712
+    ]
+   },
+   "UNIT+ACC_PL+ACC_KG": {
+    "killed": 126,
+    "n": 194,
+    "score": 0.6494845360824743,
+    "ci": [
+     0.5800318077666714,
+     0.7131320162218123
+    ]
+   },
+   "GEN_KG+DOM_KG": {
+    "killed": 121,
+    "n": 194,
+    "score": 0.6237113402061856,
+    "ci": [
+     0.5537593120358879,
+     0.6888590250580298
+    ]
+   }
+  },
+  "seeded": {
+   "ACC_PL": {
+    "killed": 0,
+    "n": 20,
+    "score": 0.0,
+    "ci": [
+     -1.3877787807814457e-17,
+     0.16113012549493322
+    ]
+   },
+   "ACC_KG": {
+    "killed": 2,
+    "n": 20,
+    "score": 0.1,
+    "ci": [
+     0.027865893984153206,
+     0.30103820641179335
+    ]
+   },
+   "UNIT": {
+    "killed": 8,
+    "n": 20,
+    "score": 0.4,
+    "ci": [
+     0.21880396741419272,
+     0.613422057684794
+    ]
+   },
+   "GEN_KG": {
+    "killed": 2,
+    "n": 20,
+    "score": 0.1,
+    "ci": [
+     0.027865893984153206,
+     0.30103820641179335
+    ]
+   },
+   "DOM_KG": {
+    "killed": 11,
+    "n": 20,
+    "score": 0.55,
+    "ci": [
+     0.3420820083075997,
+     0.7418049791429071
+    ]
+   },
+   "GEN_PL": {
+    "killed": 1,
+    "n": 20,
+    "score": 0.05,
+    "ci": [
+     0.008881219432873136,
+     0.23613589351256675
+    ]
+   },
+   "DOM_PL": {
+    "killed": 7,
+    "n": 20,
+    "score": 0.35,
+    "ci": [
+     0.18118954786794464,
+     0.5671494897805354
+    ]
+   },
+   "REG": {
+    "killed": 16,
+    "n": 20,
+    "score": 0.8,
+    "ci": [
+     0.5839782779742401,
+     0.9193436467288
+    ]
+   },
+   "UNIT+GEN_KG+DOM_KG": {
+    "killed": 17,
+    "n": 20,
+    "score": 0.85,
+    "ci": [
+     0.6395767041130426,
+     0.9476322080405041
+    ]
+   },
+   "UNIT+ACC_PL+ACC_KG": {
+    "killed": 8,
+    "n": 20,
+    "score": 0.4,
+    "ci": [
+     0.21880396741419272,
+     0.613422057684794
+    ]
+   },
+   "GEN_KG+DOM_KG": {
+    "killed": 11,
+    "n": 20,
+    "score": 0.55,
+    "ci": [
+     0.3420820083075997,
+     0.7418049791429071
+    ]
+   }
+  },
+  "non-crashing": {
+   "ACC_PL": {
+    "killed": 16,
+    "n": 173,
+    "score": 0.09248554913294797,
+    "ci": [
+     0.0577301668478572,
+     0.14494612651298097
+    ]
+   },
+   "ACC_KG": {
+    "killed": 58,
+    "n": 173,
+    "score": 0.3352601156069364,
+    "ci": [
+     0.2691674552422647,
+     0.4085101952653083
+    ]
+   },
+   "UNIT": {
+    "killed": 77,
+    "n": 173,
+    "score": 0.44508670520231214,
+    "ci": [
+     0.37302139644014515,
+     0.5195378203957126
+    ]
+   },
+   "GEN_KG": {
+    "killed": 35,
+    "n": 173,
+    "score": 0.2023121387283237,
+    "ci": [
+     0.1492173396987142,
+     0.26834051999040875
+    ]
+   },
+   "DOM_KG": {
+    "killed": 91,
+    "n": 173,
+    "score": 0.5260115606936416,
+    "ci": [
+     0.4518498297148023,
+     0.5990431728366334
+    ]
+   },
+   "GEN_PL": {
+    "killed": 22,
+    "n": 173,
+    "score": 0.12716763005780346,
+    "ci": [
+     0.08549928232801371,
+     0.1850343477680723
+    ]
+   },
+   "DOM_PL": {
+    "killed": 61,
+    "n": 173,
+    "score": 0.35260115606936415,
+    "ci": [
+     0.28531110257390074,
+     0.42629521630129613
+    ]
+   },
+   "REG": {
+    "killed": 137,
+    "n": 173,
+    "score": 0.791907514450867,
+    "ci": [
+     0.7253997773679757,
+     0.8457328068203602
+    ]
+   },
+   "UNIT+GEN_KG+DOM_KG": {
+    "killed": 110,
+    "n": 173,
+    "score": 0.6358381502890174,
+    "ci": [
+     0.5619033686518204,
+     0.7038712002279002
+    ]
+   },
+   "UNIT+ACC_PL+ACC_KG": {
+    "killed": 93,
+    "n": 173,
+    "score": 0.5375722543352601,
+    "ci": [
+     0.4632655908833456,
+     0.6102465239131729
+    ]
+   },
+   "GEN_KG+DOM_KG": {
+    "killed": 91,
+    "n": 173,
+    "score": 0.5260115606936416,
+    "ci": [
+     0.4518498297148023,
+     0.5990431728366334
+    ]
+   }
+  }
+ },
+ "tests": [
+  {
+   "a": "DOM_KG",
+   "b": "ACC_PL",
+   "only_a": 80,
+   "only_b": 5,
+   "p": 1.8057729139211306e-18,
+   "p_holm": 1.2640410397447914e-17
+  },
+  {
+   "a": "DOM_KG",
+   "b": "ACC_KG",
+   "only_a": 43,
+   "only_b": 10,
+   "p": 5.550520889130439e-06,
+   "p_holm": 2.2202083556521757e-05
+  },
+  {
+   "a": "DOM_KG",
+   "b": "UNIT",
+   "only_a": 33,
+   "only_b": 19,
+   "p": 0.07039422106706228,
+   "p_holm": 0.07039422106706228
+  },
+  {
+   "a": "DOM_KG",
+   "b": "GEN_KG",
+   "only_a": 56,
+   "only_b": 0,
+   "p": 2.7755575615628914e-17,
+   "p_holm": 1.6653345369377348e-16
+  },
+  {
+   "a": "DOM_KG",
+   "b": "DOM_PL",
+   "only_a": 30,
+   "only_b": 0,
+   "p": 1.862645149230957e-09,
+   "p_holm": 9.313225746154785e-09
+  },
+  {
+   "a": "UNIT+GEN_KG+DOM_KG",
+   "b": "UNIT+ACC_PL+ACC_KG",
+   "only_a": 24,
+   "only_b": 7,
+   "p": 0.003326892852783203,
+   "p_holm": 0.006653785705566406
+  },
+  {
+   "a": "UNIT+GEN_KG+DOM_KG",
+   "b": "REG",
+   "only_a": 21,
+   "only_b": 48,
+   "p": 0.0015503169494868645,
+   "p_holm": 0.0046509508484605935
+  }
+ ],
+ "contrib": {
+  "UNIT:u_parse_space_comma": {
+   "kills": 10,
+   "unique": 0
+  },
+  "UNIT:u_parse_negative": {
+   "kills": 16,
+   "unique": 2
+  },
+  "UNIT:u_parse_empty": {
+   "kills": 1,
+   "unique": 0
+  },
+  "UNIT:u_parse_dot": {
+   "kills": 9,
+   "unique": 0
+  },
+  "UNIT:u_parse_text": {
+   "kills": 2,
+   "unique": 0
+  },
+  "UNIT:u_ratios_toy": {
+   "kills": 23,
+   "unique": 9
+  },
+  "UNIT:u_ratios_missing_ta": {
+   "kills": 7,
+   "unique": 0
+  },
+  "UNIT:u_tl_fallback": {
+   "kills": 18,
+   "unique": 0
+  },
+  "UNIT:u_rating": {
+   "kills": 1,
+   "unique": 1
+  },
+  "UNIT:u_assess_empty": {
+   "kills": 1,
+   "unique": 0
+  },
+  "UNIT:u_assess_range_rank": {
+   "kills": 31,
+   "unique": 2
+  },
+  "UNIT:u_extract_known_report": {
+   "kills": 12,
+   "unique": 3
+  },
+  "GEN_KG:mr_perm": {
+   "kills": 33,
+   "unique": 0
+  },
+  "GEN_KG:mr_dup": {
+   "kills": 35,
+   "unique": 0
+  },
+  "DOM_KG:mr_scale_thousands": {
+   "kills": 35,
+   "unique": 0
+  },
+  "DOM_KG:mr_scale_usd": {
+   "kills": 35,
+   "unique": 0
+  },
+  "DOM_KG:mr_scale_units": {
+   "kills": 34,
+   "unique": 0
+  },
+  "DOM_KG:mr_fmt_plain_dot": {
+   "kills": 50,
+   "unique": 0
+  },
+  "DOM_KG:mr_fmt_plain_comma": {
+   "kills": 50,
+   "unique": 0
+  },
+  "DOM_KG:mr_fmt_nbsp_comma": {
+   "kills": 50,
+   "unique": 0
+  },
+  "DOM_KG:mr_reclass": {
+   "kills": 34,
+   "unique": 0
+  },
+  "DOM_KG:mr_total": {
+   "kills": 43,
+   "unique": 0
+  },
+  "DOM_KG:mr_leverage": {
+   "kills": 54,
+   "unique": 0
+  },
+  "DOM_KG:mr_profit": {
+   "kills": 60,
+   "unique": 6
+  },
+  "DOM_KG:mr_convex": {
+   "kills": 39,
+   "unique": 2
+  }
+ },
+ "minimal_set": [
+  "DOM_KG:mr_profit",
+  "DOM_KG:mr_fmt_plain_dot",
+  "UNIT:u_ratios_toy",
+  "DOM_KG:mr_total",
+  "UNIT:u_extract_known_report",
+  "UNIT:u_parse_negative",
+  "UNIT:u_assess_range_rank",
+  "DOM_KG:mr_convex",
+  "UNIT:u_rating",
+  "DOM_KG:mr_scale_thousands"
+ ],
+ "relations_KG_vs_PL": {
+  "mr_scale_thousands": {
+   "KG": 35,
+   "PL": 21,
+   "p": 0.0001220703125
+  },
+  "mr_scale_usd": {
+   "KG": 35,
+   "PL": 21,
+   "p": 0.0001220703125
+  },
+  "mr_scale_units": {
+   "KG": 34,
+   "PL": 22,
+   "p": 0.00048828125
+  },
+  "mr_fmt_plain_dot": {
+   "KG": 50,
+   "PL": 23,
+   "p": 1.4901161193847656e-08
+  },
+  "mr_fmt_plain_comma": {
+   "KG": 50,
+   "PL": 21,
+   "p": 3.725290298461914e-09
+  },
+  "mr_fmt_nbsp_comma": {
+   "KG": 50,
+   "PL": 22,
+   "p": 7.450580596923828e-09
+  },
+  "mr_reclass": {
+   "KG": 34,
+   "PL": 22,
+   "p": 0.00048828125
+  },
+  "mr_total": {
+   "KG": 43,
+   "PL": 31,
+   "p": 0.00048828125
+  },
+  "mr_leverage": {
+   "KG": 54,
+   "PL": 39,
+   "p": 6.103515625e-05
+  },
+  "mr_profit": {
+   "KG": 60,
+   "PL": 45,
+   "p": 6.103515625e-05
+  },
+  "mr_convex": {
+   "KG": 39,
+   "PL": 27,
+   "p": 0.00048828125
+  },
+  "mr_perm": {
+   "KG": 33,
+   "PL": 21,
+   "p": 0.00048828125
+  },
+  "mr_dup": {
+   "KG": 35,
+   "PL": 22,
+   "p": 0.000244140625
+  }
+ },
+ "by_operator": {
+  "AOR": {
+   "n": 33,
+   "ACC_PL": 8,
+   "ACC_KG": 7,
+   "UNIT": 11,
+   "GEN_KG": 2,
+   "DOM_KG": 11,
+   "UNIT+GEN_KG+DOM_KG": 13,
+   "REG": 27
+  },
+  "CRP": {
+   "n": 52,
+   "ACC_PL": 15,
+   "ACC_KG": 17,
+   "UNIT": 17,
+   "GEN_KG": 13,
+   "DOM_KG": 27,
+   "UNIT+GEN_KG+DOM_KG": 29,
+   "REG": 42
+  },
+  "FRS": {
+   "n": 25,
+   "ACC_PL": 0,
+   "ACC_KG": 4,
+   "UNIT": 13,
+   "GEN_KG": 1,
+   "DOM_KG": 8,
+   "UNIT+GEN_KG+DOM_KG": 13,
+   "REG": 17
+  },
+  "LCR": {
+   "n": 4,
+   "ACC_PL": 0,
+   "ACC_KG": 3,
+   "UNIT": 2,
+   "GEN_KG": 3,
+   "DOM_KG": 4,
+   "UNIT+GEN_KG+DOM_KG": 4,
+   "REG": 3
+  },
+  "ROR": {
+   "n": 14,
+   "ACC_PL": 0,
+   "ACC_KG": 10,
+   "UNIT": 13,
+   "GEN_KG": 7,
+   "DOM_KG": 11,
+   "UNIT+GEN_KG+DOM_KG": 13,
+   "REG": 11
+  },
+  "SDL": {
+   "n": 54,
+   "ACC_PL": 33,
+   "ACC_KG": 51,
+   "UNIT": 51,
+   "GEN_KG": 47,
+   "DOM_KG": 52,
+   "UNIT+GEN_KG+DOM_KG": 53,
+   "REG": 51
+  },
+  "UOI": {
+   "n": 12,
+   "ACC_PL": 1,
+   "ACC_KG": 5,
+   "UNIT": 3,
+   "GEN_KG": 1,
+   "DOM_KG": 8,
+   "UNIT+GEN_KG+DOM_KG": 9,
+   "REG": 11
+  },
+  "batch": {
+   "n": 2,
+   "ACC_PL": 0,
+   "ACC_KG": 0,
+   "UNIT": 0,
+   "GEN_KG": 2,
+   "DOM_KG": 2,
+   "UNIT+GEN_KG+DOM_KG": 2,
+   "REG": 0
+  },
+  "constraints": {
+   "n": 3,
+   "ACC_PL": 0,
+   "ACC_KG": 0,
+   "UNIT": 0,
+   "GEN_KG": 0,
+   "DOM_KG": 3,
+   "UNIT+GEN_KG+DOM_KG": 3,
+   "REG": 3
+  },
+  "integration": {
+   "n": 5,
+   "ACC_PL": 0,
+   "ACC_KG": 0,
+   "UNIT": 0,
+   "GEN_KG": 0,
+   "DOM_KG": 2,
+   "UNIT+GEN_KG+DOM_KG": 2,
+   "REG": 4
+  },
+  "parsing": {
+   "n": 4,
+   "ACC_PL": 0,
+   "ACC_KG": 2,
+   "UNIT": 3,
+   "GEN_KG": 0,
+   "DOM_KG": 2,
+   "UNIT+GEN_KG+DOM_KG": 4,
+   "REG": 4
+  },
+  "ratios": {
+   "n": 4,
+   "ACC_PL": 0,
+   "ACC_KG": 0,
+   "UNIT": 4,
+   "GEN_KG": 0,
+   "DOM_KG": 1,
+   "UNIT+GEN_KG+DOM_KG": 4,
+   "REG": 3
+  },
+  "units": {
+   "n": 2,
+   "ACC_PL": 0,
+   "ACC_KG": 0,
+   "UNIT": 1,
+   "GEN_KG": 0,
+   "DOM_KG": 1,
+   "UNIT+GEN_KG+DOM_KG": 2,
+   "REG": 2
+  }
+ },
+ "survivors": [
+  {
+   "id": "G0002",
+   "family": "generated",
+   "operator": "FRS",
+   "file": "parsing.py",
+   "desc": "'NCA'->'LTR'"
+  },
+  {
+   "id": "G0003",
+   "family": "generated",
+   "operator": "FRS",
+   "file": "parsing.py",
+   "desc": "'LTR'->'STR'"
+  },
+  {
+   "id": "G0004",
+   "family": "generated",
+   "operator": "FRS",
+   "file": "parsing.py",
+   "desc": "'STR'->'TA'"
+  },
+  {
+   "id": "G0007",
+   "family": "generated",
+   "operator": "FRS",
+   "file": "parsing.py",
+   "desc": "'LTL'->'TL'"
+  },
+  {
+   "id": "G0012",
+   "family": "generated",
+   "operator": "FRS",
+   "file": "parsing.py",
+   "desc": "'EBT'->'NI'"
+  },
+  {
+   "id": "G0097",
+   "family": "generated",
+   "operator": "CRP",
+   "file": "models.py",
+   "desc": "1e-12->2e-12"
+  },
+  {
+   "id": "G0126",
+   "family": "generated",
+   "operator": "AOR",
+   "file": "models.py",
+   "desc": "Sub->Add"
+  },
+  {
+   "id": "G0193",
+   "family": "generated",
+   "operator": "CRP",
+   "file": "assess.py",
+   "desc": "0.35->0.525"
+  },
+  {
+   "id": "G0194",
+   "family": "generated",
+   "operator": "ROR",
+   "file": "assess.py",
+   "desc": "Lt->LtE#0"
+  },
+  {
+   "id": "S18",
+   "family": "seeded",
+   "operator": "integration",
+   "file": "assess.py",
+   "desc": "rank computed in descending order of risk"
+  }
+ ],
+ "seeded": [
+  {
+   "id": "S01",
+   "desc": "decimal comma read as thousands separator",
+   "category": "parsing",
+   "killed": [
+    "UNIT",
+    "DOM_KG",
+    "REG"
+   ]
+  },
+  {
+   "id": "S02",
+   "desc": "minus sign ignored",
+   "category": "parsing",
+   "killed": [
+    "ACC_KG",
+    "UNIT",
+    "REG"
+   ]
+  },
+  {
+   "id": "S03",
+   "desc": "start-of-period column used",
+   "category": "parsing",
+   "killed": [
+    "ACC_KG",
+    "UNIT",
+    "REG"
+   ]
+  },
+  {
+   "id": "S04",
+   "desc": "non-breaking space not removed",
+   "category": "parsing",
+   "killed": [
+    "DOM_KG",
+    "DOM_PL",
+    "REG"
+   ]
+  },
+  {
+   "id": "S05",
+   "desc": "current ratio inverted",
+   "category": "ratios",
+   "killed": [
+    "UNIT",
+    "REG"
+   ]
+  },
+  {
+   "id": "S06",
+   "desc": "working capital uses total liabilities",
+   "category": "ratios",
+   "killed": [
+    "UNIT",
+    "REG"
+   ]
+  },
+  {
+   "id": "S07",
+   "desc": "net profit replaced by profit before tax",
+   "category": "ratios",
+   "killed": [
+    "UNIT",
+    "REG"
+   ]
+  },
+  {
+   "id": "S08",
+   "desc": "total liabilities fallback ignores long-term debt",
+   "category": "ratios",
+   "killed": [
+    "UNIT",
+    "DOM_KG",
+    "DOM_PL"
+   ]
+  },
+  {
+   "id": "S09",
+   "desc": "gross profit taken in thousands",
+   "category": "units",
+   "killed": [
+    "UNIT",
+    "REG"
+   ]
+  },
+  {
+   "id": "S10",
+   "desc": "ratios scaled by a fixed currency rate",
+   "category": "units",
+   "killed": [
+    "DOM_KG",
+    "DOM_PL",
+    "REG"
+   ]
+  },
+  {
+   "id": "S11",
+   "desc": "winsorisation limits refitted on each batch",
+   "category": "batch",
+   "killed": [
+    "GEN_KG",
+    "DOM_KG",
+    "GEN_PL"
+   ]
+  },
+  {
+   "id": "S12",
+   "desc": "missing values imputed with batch medians",
+   "category": "batch",
+   "killed": [
+    "GEN_KG",
+    "DOM_KG"
+   ]
+  },
+  {
+   "id": "S13",
+   "desc": "monotone constraint of leverage flipped",
+   "category": "constraints",
+   "killed": [
+    "DOM_KG",
+    "DOM_PL",
+    "REG"
+   ]
+  },
+  {
+   "id": "S14",
+   "desc": "monotone constraints not passed to the learner",
+   "category": "constraints",
+   "killed": [
+    "DOM_KG",
+    "DOM_PL",
+    "REG"
+   ]
+  },
+  {
+   "id": "S15",
+   "desc": "sign constraints dropped in the econometric component",
+   "category": "constraints",
+   "killed": [
+    "DOM_KG",
+    "REG"
+   ]
+  },
+  {
+   "id": "S16",
+   "desc": "econometric component fed unstandardised ratios",
+   "category": "integration",
+   "killed": [
+    "REG"
+   ]
+  },
+  {
+   "id": "S17",
+   "desc": "integration uses econometric probability twice",
+   "category": "integration",
+   "killed": [
+    "REG"
+   ]
+  },
+  {
+   "id": "S18",
+   "desc": "rank computed in descending order of risk",
+   "category": "integration",
+   "killed": []
+  },
+  {
+   "id": "S19",
+   "desc": "rating thresholds applied to econometric probability",
+   "category": "integration",
+   "killed": [
+    "DOM_KG",
+    "DOM_PL",
+    "REG"
+   ]
+  },
+  {
+   "id": "S20",
+   "desc": "ratio order differs between training and assessment",
+   "category": "integration",
+   "killed": [
+    "DOM_KG",
+    "DOM_PL",
+    "REG"
+   ]
+  }
+ ],
+ "seconds_median": 0.7,
+ "relations_split": {
+  "mr_scale_thousands": {
+   "KG": {
+    "violation": 2,
+    "exception": 33
+   },
+   "PL": {
+    "violation": 0,
+    "exception": 21
+   }
+  },
+  "mr_scale_usd": {
+   "KG": {
+    "violation": 2,
+    "exception": 33
+   },
+   "PL": {
+    "violation": 0,
+    "exception": 21
+   }
+  },
+  "mr_scale_units": {
+   "KG": {
+    "violation": 1,
+    "exception": 33
+   },
+   "PL": {
+    "violation": 1,
+    "exception": 21
+   }
+  },
+  "mr_fmt_plain_dot": {
+   "KG": {
+    "violation": 17,
+    "exception": 33
+   },
+   "PL": {
+    "violation": 2,
+    "exception": 21
+   }
+  },
+  "mr_fmt_plain_comma": {
+   "KG": {
+    "violation": 17,
+    "exception": 33
+   },
+   "PL": {
+    "violation": 0,
+    "exception": 21
+   }
+  },
+  "mr_fmt_nbsp_comma": {
+   "KG": {
+    "violation": 17,
+    "exception": 33
+   },
+   "PL": {
+    "violation": 1,
+    "exception": 21
+   }
+  },
+  "mr_reclass": {
+   "KG": {
+    "violation": 1,
+    "exception": 33
+   },
+   "PL": {
+    "violation": 1,
+    "exception": 21
+   }
+  },
+  "mr_total": {
+   "KG": {
+    "violation": 10,
+    "exception": 33
+   },
+   "PL": {
+    "violation": 10,
+    "exception": 21
+   }
+  },
+  "mr_leverage": {
+   "KG": {
+    "violation": 21,
+    "exception": 33
+   },
+   "PL": {
+    "violation": 18,
+    "exception": 21
+   }
+  },
+  "mr_profit": {
+   "KG": {
+    "violation": 27,
+    "exception": 33
+   },
+   "PL": {
+    "violation": 24,
+    "exception": 21
+   }
+  },
+  "mr_convex": {
+   "KG": {
+    "violation": 6,
+    "exception": 33
+   },
+   "PL": {
+    "violation": 6,
+    "exception": 21
+   }
+  },
+  "mr_perm": {
+   "KG": {
+    "violation": 0,
+    "exception": 33
+   },
+   "PL": {
+    "violation": 0,
+    "exception": 21
+   }
+  },
+  "mr_dup": {
+   "KG": {
+    "violation": 2,
+    "exception": 33
+   },
+   "PL": {
+    "violation": 1,
+    "exception": 21
+   }
+  }
+ },
+ "source_failures": {
+  "KG": 33,
+  "PL": 21
+ },
+ "dom_violation_kills": {
+  "KG": 58,
+  "PL": 40
+ }
+}
